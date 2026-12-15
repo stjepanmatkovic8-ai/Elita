@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Veliki Brat & Elita - Reality Pro v5</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f4c81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{
+  --bg:#f0f4f8;--card:#ffffff;--text:#1f2937;--muted:#64748b;--border:#cbd5e1;
+  --row-border:#e2e8f0;--th-bg:#f8fafc;--th-hov:#e2e8f0;--box-bg:#f8fafc;
+  --mine-bg:#dbeafe;--mine-txt:#1e3a8a;--p1:#fef3c7;--p2:#f3f4f6;--p3:#ffedd5;
+  --ci-bg:#e2e8f0;--ci-txt:#1f2937;--tag-bg:#e2e8f0;--tag-txt:#0f172a;
+  --wiki-bg:#f8f9fa;--wiki-hd:#cedff2;--wiki-sub:#e6eef7;--wiki-txt:#202122;
+  --ev-bg:#fee2e2;--ev-txt:#991b1b;
+}
+body.dark{
+  --bg:#0b1120;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;
+  --row-border:#334155;--th-bg:#0f172a;--th-hov:#334155;--box-bg:#0f172a;
+  --mine-bg:#1e3a8a;--mine-txt:#dbeafe;--p1:#422006;--p2:#334155;--p3:#431407;
+  --ci-bg:#334155;--ci-txt:#f1f5f9;--tag-bg:#334155;--tag-txt:#f1f5f9;
+  --wiki-bg:#0f172a;--wiki-hd:#1e3a8a;--wiki-sub:#1e293b;--wiki-txt:#e2e8f0;
+  --ev-bg:#450a0a;--ev-txt:#fecaca;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:10px;font-size:15px;transition:background .2s,color .2s}
+.wrap{max-width:1180px;margin:auto}
+header{background:linear-gradient(135deg,#0f4c81,#1e3a8a);color:#fff;padding:14px 16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px}
+header h2{font-size:1.25rem}
+.nav{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.nav button{padding:10px 14px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:#38bdf8;font-weight:bold;cursor:pointer;white-space:nowrap;flex-shrink:0;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+body:not(.dark) .nav button{color:#0f4c81}
+.nav button.act{background:#1e88e5!important;color:#fff!important;border-color:#1e88e5!important}
+.card{background:var(--card);padding:14px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.12);margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--row-border)}
+.tab{display:none}.tab.act{display:block}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;white-space:nowrap}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--row-border)}
+th{background:var(--th-bg);position:sticky;top:0;z-index:2}
+th.srt{cursor:pointer;user-select:none}
+th.srt:hover{background:var(--th-hov)}
+.btn{padding:10px 14px;border:none;border-radius:6px;cursor:pointer;font-weight:600;color:#fff;background:#0f4c81;font-size:14px;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.bg{background:#10b981}.br{background:#ef4444}.by{background:#f59e0b;color:#111}.bp{background:#8b5cf6}.bt{background:#0284c7}.bd{background:#334155;color:#f8fafc;border:1px solid #475569}
+input,select{padding:10px;border:1px solid var(--border);border-radius:6px;font-size:15px;width:100%;background:var(--box-bg);color:var(--text)}
+input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:#1e88e5;cursor:pointer}
+.disc-lbl{display:inline-flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;user-select:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px;align-items:center}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:15px}
+.rec-box{background:var(--box-bg);border:1px solid var(--border);border-top:4px solid #1e88e5;border-radius:6px;padding:10px}
+.rec-box small{color:var(--muted);font-weight:bold;display:block;font-size:11px;text-transform:uppercase}
+.rec-box strong{display:block;font-size:14px;margin-top:4px;color:var(--text)}
+.rec-box span{color:#38bdf8;font-weight:bold;font-size:12px}
+body:not(.dark) .rec-box span{color:#0f4c81}
+.p1{background:var(--p1);font-weight:bold}.p2{background:var(--p2)}.p3{background:var(--p3)}
+.mine{background:var(--mine-bg)!important;border-left:4px solid #3b82f6;font-weight:bold;color:var(--mine-txt)}
+.evicted{opacity:0.65;background:var(--ev-bg)!important;color:var(--ev-txt)}
+.cal{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:145px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px}
+.ci{font-size:12px;padding:6px 9px;border-radius:5px;background:var(--ci-bg);color:var(--ci-txt)}
+.ci.maj{border:1px solid #d97706;background:#fef3c7;color:#92400e}
+.ci.fin{border:1px solid #0284c7;background:#e0f2fe;color:#075985}
+.ci.done{background:#bbf7d0;text-decoration:line-through;color:#166534;border-color:#bbf7d0}
+.ci.next{background:#fde047;font-weight:bold;border:2px solid #ca8a04;color:#000}
+.sk-link{cursor:pointer;text-decoration:underline dotted;color:inherit}.sk-link:hover{color:#38bdf8}
+.flg{display:inline-block;width:20px;height:14px;border:1px solid var(--border);vertical-align:-2px;margin-right:5px;border-radius:2px}
+.modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.75);z-index:99;align-items:center;justify-content:center;padding:10px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;max-width:860px;width:100%;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,.45);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+td .btn{padding:6px 10px;font-size:12.5px}
+.vit-tbl{white-space:normal!important;width:100%;table-layout:auto}
+.vit-tbl th,.vit-tbl td{white-space:normal!important;word-break:break-word;vertical-align:top}
+.spon-card{border:1px solid var(--border);background:var(--box-bg);border-radius:6px;padding:10px;margin-top:10px}
+.sub-nav{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.badge{padding:3px 7px;border-radius:4px;font-size:11.5px;font-weight:bold;display:inline-block}
+.b-hoh{background:#fef08a;color:#854d0e;border:1px solid #eab308}
+.b-veto{background:#e0e7ff;color:#3730a3;border:1px solid #6366f1}
+.b-nom{background:#fee2e2;color:#991b1b;border:1px solid #ef4444}
+.b-ally{background:#dcfce7;color:#166534;border:1px solid #22c55e}
+.tactic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}
+.tac-btn{border:2px solid var(--border);background:var(--box-bg);color:var(--text);border-radius:8px;padding:10px;text-align:left;cursor:pointer;transition:.15s}
+.tac-btn.sel{border-color:#1e88e5;background:var(--mine-bg);color:var(--mine-txt)}
+.tac-btn strong{display:block;font-size:13.5px;margin-bottom:3px}
+.tac-btn small{display:block;font-size:12px;opacity:.85}
+.step-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.step-pill{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:var(--box-bg);border:1px solid var(--border);color:var(--muted)}
+.step-pill.act{background:#1e88e5;color:#fff;border-color:#1e88e5}
+.step-pill.done{background:#10b981;color:#fff;border-color:#10b981}
+.bs-cell{text-align:center!important;font-size:11.5px;padding:6px 5px!important;border:1px solid var(--row-border)}
+.bs-hoh{background:#fef08a;color:#713f12;font-weight:bold}
+.bs-nom{background:#fed7aa;color:#9a3412;font-weight:bold}
+.bs-veto{background:#dbeafe;color:#1e40af;font-weight:bold}
+.bs-ev{background:#ef4444;color:#fff;font-weight:bold}
+.wiki-wrap{font-family:Georgia,'Times New Roman',serif;color:var(--wiki-txt);line-height:1.65}
+.wiki-wrap h1{font-size:1.55rem;border-bottom:1px solid var(--border);padding-bottom:4px;margin:0 0 6px;font-weight:normal}
+.wiki-wrap h2{font-size:1.18rem;border-bottom:1px solid var(--border);padding-bottom:3px;margin:18px 0 8px;font-weight:normal}
+.wiki-sub{font-family:sans-serif;font-size:12px;color:var(--muted);margin-bottom:12px}
+.wiki-info{float:right;width:270px;background:var(--wiki-bg);border:1px solid var(--border);padding:8px;margin:0 0 12px 14px;font-family:sans-serif;font-size:12.5px}
+.wiki-info-hd{background:var(--wiki-hd);text-align:center;font-weight:bold;padding:6px;font-size:14px;margin-bottom:6px}
+.wiki-info-sub{background:var(--wiki-sub);text-align:center;font-weight:bold;padding:4px;margin:6px 0}
+.wiki-info table{margin:0;font-size:12px;white-space:normal}
+.wiki-info td{padding:4px;border-bottom:1px solid var(--row-border);vertical-align:top}
+.wiki-wrap p{margin:0 0 10px;font-size:14.5px;text-align:justify}
+@media (max-width:600px){
+  header{flex-direction:column;align-items:stretch;text-align:center}
+  header > div:last-child{justify-content:center}
+  header .btn{flex:1;padding:10px 6px;font-size:12.5px}
+  .grid{grid-template-columns:1fr 1fr}
+  .wiki-info{float:none;width:100%;margin:0 0 12px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h2 id="mainTitle" style="margin:0">👁️ Veliki Brat & Elita — Sezona 1 (2026)</h2>
+    <small id="hdr">Sezona 1 • Tjedan: 0/16 • U kući: 20 stanara</small>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="btn bd" id="thmBtn" onclick="togDark()">🌙 Dark</button>
+    <button class="btn bt" onclick="openVotingChart()">📊 Tablica glasanja</button>
+    <button class="btn by" id="nsBtn" onclick="openNewSznModal()" disabled>Završi & Nova Sezona</button>
+    <button class="btn br" onclick="rst()">Reset</button>
+  </div>
+</header>
+
+<div class="nav">
+  <button class="tb act" onclick="tab('t1',this)">🏠 Kuća & Epizoda</button>
+  <button class="tb" onclick="tab('t2',this)">📊 Poredak & Savezi</button>
+  <button class="tb" onclick="tab('t6',this)">⭐ Moj Kandidat</button>
+  <button class="tb" onclick="tab('t5',this)">🏛️ Hall of Fame</button>
+  <button class="tb" onclick="tab('t3',this)">✏️ Svi Kandidati</button>
+  <button class="tb" onclick="tab('t4',this)">📅 Raspored Tjedana</button>
+  <button class="tb" onclick="tab('t7',this)">📰 Tabloidi</button>
+</div>
+
+<div id="t1" class="tab act">
+  <div class="card">
+    <h3 style="margin-top:0;margin-bottom:8px">🔥 Trenutni Top 3 favorita publike</h3>
+    <div id="top3Box" class="rec-grid" style="margin-bottom:0"></div>
+  </div>
+  <div class="card">
+    <h3 id="nxt" style="margin-top:0">Sljedeći tjedan: 1. Tjedan — Ulazak & Prvi dojam</h3>
+    <div id="stepBar" class="step-bar"></div>
+    <div id="stageArea"></div>
+    <div id="cal" class="cal"></div>
+  </div>
+  <div class="card" id="res">
+    <p style="color:var(--muted);margin:0">Prati događaje po koracima iznad — ovdje će se prikazivati izazovi, nominacije stanara i večer izbacivanja.</p>
+  </div>
+</div>
+
+<div id="t2" class="tab">
+  <div class="card" id="allyCard"></div>
+  <div class="card">
+    <div class="sub-nav">
+      <button class="btn" id="btnHouse" onclick="setListMode('house')">🏠 Trenutno u kući (Poredak)</button>
+      <button class="btn bd" id="btnAllCast" onclick="setListMode('all')">📋 Svi stanari sezone (U kući + Izbačeni)</button>
+    </div>
+    <table>
+      <thead><tr>
+        <th>#</th><th>Stanar (klikni za profil)</th><th>Država</th><th>Status</th>
+        <th class="srt" onclick="sortSt('pop')">Podrška publike ⇅</th>
+        <th class="srt" onclick="sortSt('hoh')">HoH ⇅</th>
+        <th class="srt" onclick="sortSt('veto')">Veto ⇅</th>
+        <th class="srt" onclick="sortSt('nom')">Nom. ⇅</th>
+        <th class="srt" onclick="sortSt('surv')">Preživio ⇅</th>
+        <th class="srt" onclick="sortSt('drmCnt')">Drama ⇅</th>
+      </tr></thead>
+      <tbody id="stb"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="t6" class="tab">
+  <div class="card" id="myPrimaryCard"></div>
+  <div class="card" id="myActiveSeasonCard" style="display:none"></div>
+  <div class="card" id="myLegends"></div>
+</div>
+
+<div id="t5" class="tab">
+  <div class="card">
+    <h3 style="margin-top:0">👑 Vječni rekorderi Velikog Brata & Elite (Kroz sve sezone)</h3>
+    <div id="hofCards" class="rec-grid"></div>
+    <h3 style="margin-top:10px">🌟 Vječna ljestvica sudionika (Klikni za rangiranje ⇅)</h3>
+    <table><thead><tr>
+      <th>#</th><th>Kandidat</th><th>Država</th>
+      <th class="srt" onclick="sortHof('wins')">🏆 Pobjede ⇅</th>
+      <th class="srt" onclick="sortHof('finals')">🥇 Finala ⇅</th>
+      <th class="srt" onclick="sortHof('seasons')">📺 Sezone ⇅</th>
+      <th class="srt" onclick="sortHof('hoh')">👑 HoH ⇅</th>
+      <th class="srt" onclick="sortHof('veto')">🔑 Veto ⇅</th>
+      <th class="srt" onclick="sortHof('surv')">🛡️ Prež. nom. ⇅</th>
+      <th class="srt" onclick="sortHof('drm')">🔥 Drama ⇅</th>
+    </tr></thead><tbody id="hofAll"></tbody></table>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">📜 Pregled i rekordi po sezonama (Hall of Fame sezona)</h3>
+    <table><thead><tr>
+      <th>Sezona</th><th>🏆 Pobjednik (Finale %)</th><th>🥈 2. mjesto</th><th>🥉 3. mjesto</th>
+      <th>📈 Najviše glasova u sezoni</th><th>😱 Najtjesnije ispao (Najveći %)</th><th>💨 Najuvjerljivije ispao (Najmanji %)</th>
+    </tr></thead><tbody id="hofSzn"></tbody></table>
+  </div>
+</div>
+
+<div id="t3" class="tab">
+  <div class="card">
+    <h3 id="ft" style="margin-top:0">Postavi ili uredi svog Glavnog Kandidata (svijetli plavo ⭐)</h3>
+    <input type="hidden" id="eid">
+    <div class="grid">
+      <input id="sn" placeholder="Ime i prezime">
+      <select id="sc">
+        <option value="CRO">Hrvatska (CRO)</option><option value="SRB">Srbija (SRB)</option>
+        <option value="BIH">BiH (BIH)</option><option value="SLO">Slovenija (SLO)</option>
+        <option value="MNE">Crna Gora (MNE)</option><option value="MKD">S. Makedonija (MKD)</option>
+      </select>
+      <select id="sarch" onchange="setArch(this.value)" title="Arhetip">
+        <option value="all">⚖️ All-Rounder (68)</option>
+        <option value="fav">💖 Miljenik publike (KAR 84)</option>
+        <option value="strat">🧠 Manipulator (STR 84)</option>
+        <option value="drama">🔥 Drama Queen (DRM 86)</option>
+        <option value="comp">💪 Fizička zvijer (ZAD 84)</option>
+      </select>
+      <input type="number" id="sage" value="25" min="18" max="65" title="Godine">
+      <input type="text" id="sjob" placeholder="Zanimanje" value="Fitness trener">
+    </div>
+    <div class="grid">
+      <div><small>💖 Karizma (1-99)</small><input type="number" id="skar" value="68" min="1" max="99"></div>
+      <div><small>🧠 Strategija (1-99)</small><input type="number" id="sstr" value="68" min="1" max="99"></div>
+      <div><small>🔥 Drama/Show (1-99)</small><input type="number" id="sdrm" value="68" min="1" max="99"></div>
+      <div><small>🤝 Društvenost (1-99)</small><input type="number" id="sdru" value="68" min="1" max="99"></div>
+      <div><small>💪 Zadaci (1-99)</small><input type="number" id="szad" value="68" min="1" max="99"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn bg" onclick="saveCand()">💾 Spremi glavnog kandidata</button>
+      <button class="btn bt" onclick="rndIdentity()">🎲 Random ime i zanimanje</button>
+      <button class="btn" onclick="clr()">Odustani</button>
+    </div>
+    <div class="spon-card" style="display:flex;flex-direction:column;gap:8px">
+      <b>🌟 Brza izmjena postave kuće (Baza od 70 zvijezda Zadruge / Elite ili Random imena):</b>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn by" onclick="fillHouseElita()">🌟 Ubaci 20 random zvijezda Zadruge / Elite</button>
+        <button class="btn bp" onclick="rerollHousePool()">🎲 Ubaci 20 izmišljenih random imena</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px">
+        <select id="elitaStarSel" style="max-width:340px"></select>
+        <button class="btn bd" onclick="playAsElitaStar()">👤 Preuzmi ovu zvijezdu Elite kao svog igrača</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Postava trenutne sezone (20 stanara)</h3>
+    <table><thead><tr>
+      <th>Kandidat</th><th>Država</th><th>God</th><th>Zanimanje</th>
+      <th>KAR</th><th>STR</th><th>DRM</th><th>DRU</th><th>ZAD</th><th>Akcije</th>
+    </tr></thead><tbody id="elb"></tbody></table>
+  </div>
+</div>
+
+<div id="t4" class="tab">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <h3 style="margin:0">Tjedne teme i događanja u sezoni</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn bp" onclick="rerollCal()">🎲 Generiraj novi random raspored tjedana</button>
+        <button class="btn bd" onclick="resetDefaultCal()">↩ Vrati zadani raspored</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <input id="nl" placeholder="Naziv tjedna (npr. Tjedan istine)">
+      <select id="nd">
+        <option value="NORM">Standardno izbacivanje (1 ispada)</option>
+        <option value="DBL">Dvostruko izbacivanje (2 ispadaju)</option>
+        <option value="FAKE">Lažne nominacije (Tajna soba - nitko ne ispada)</option>
+        <option value="HELL">Tjedan pakla (Eksplozija drame)</option>
+        <option value="FAM">Pisma obitelji (Skok karizme)</option>
+        <option value="BACK">Povratak otpisanog (1 se vraća u kuću)</option>
+        <option value="CHAIN">Lanac spasa (Lančani imunitet)</option>
+        <option value="PAIRS">Tjedan parova (Sijamski blizanci)</option>
+        <option value="FACE">Glasovi licem u lice (Javno glasanje)</option>
+        <option value="TRUTH">Detektor laži (Tjedan istine)</option>
+        <option value="CAMP">Izolacija u vrtu (Kamp bez luksuza)</option>
+        <option value="SERV">Sluge i Gospodari (Zamjena uloga)</option>
+        <option value="SILENCE">Tjedan tišine (Kazneni glasovi)</option>
+        <option value="PANDORA">Pandorina kutija (Nasumični obrat)</option>
+        <option value="MARA">Super-zadatak maraton (HoH bira sve nom.)</option>
+        <option value="ALLIN">Posljednja šansa (Svi osim HoH-a nominirani)</option>
+      </select>
+      <button class="btn bg" onclick="addCal()">+ Dodaj tjedan</button>
+    </div>
+    <table><thead><tr><th>#</th><th>Naziv tjedna</th><th>Tip događaja</th><th>Status</th><th>Obriši</th></tr></thead><tbody id="clb"></tbody></table>
+  </div>
+</div>
+
+<div id="t7" class="tab">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0">📰 Showbiz Vijesti & Tabloidi</h3>
+      <button class="btn br" style="padding:6px 10px;font-size:12px" onclick="D.news=[];sv();drawNews()">Očisti</button>
+    </div>
+    <div id="newsFeed" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+</div>
+
+<div id="skMod" class="modal" onclick="if(event.target==this)this.classList.remove('open')">
+  <div class="modal-box" id="modBody"></div>
+</div>
+
+<script>
+const FLG={
+CRO:'<rect width="30" height="7" fill="#f00"/><rect y="7" width="30" height="7" fill="#fff"/><rect y="14" width="30" height="7" fill="#171796"/><rect x="11" y="5" width="8" height="9" fill="#f00"/><rect x="13" y="7" width="4" height="5" fill="#fff"/>',
+SRB:'<rect width="30" height="7" fill="#c6363c"/><rect y="7" width="30" height="7" fill="#0c4076"/><rect y="14" width="30" height="7" fill="#fff"/><rect x="8" y="6" width="5" height="8" fill="#edb92e"/>',
+BIH:'<rect width="30" height="21" fill="#002395"/><polygon points="7,0 24,0 24,21" fill="#fecb00"/>',
+SLO:'<rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="7" fill="#003da5"/><rect y="14" width="30" height="7" fill="#ed1c24"/><rect x="6" y="4" width="5" height="6" fill="#003da5"/>',
+MNE:'<rect width="30" height="21" fill="#c40308"/><rect x="2" y="2" width="26" height="17" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="15" cy="10.5" r="4" fill="#d4af37"/>',
+MKD:'<rect width="30" height="21" fill="#d20000"/><circle cx="15" cy="10.5" r="4.5" fill="#ffe600"/><line x1="0" y1="0" x2="30" y2="21" stroke="#ffe600" stroke-width="2"/><line x1="30" y1="0" x2="0" y2="21" stroke="#ffe600" stroke-width="2"/>'
+};
+const fSvg=c=>`<svg class="flg" viewBox="0 0 30 21">${FLG[c]||'<rect width="30" height="21" fill="#cbd5e1"/>'}</svg>`;
+const fTxt=c=>`${fSvg(c)}${c}`;
+
+const ELITA_POOL=[
+{eid:101,n:"Kija Kockar",c:"SRB",a:35,job:"Pjevačica",KAR:92,STR:88,DRM:76,DRU:82,ZAD:74},
+{eid:102,n:"Luna Đogani",c:"SRB",a:29,job:"Influencerica",KAR:88,STR:72,DRM:91,DRU:78,ZAD:65},
+{eid:103,n:"Marko Miljković",c:"SRB",a:41,job:"DJ & Poduzetnik",KAR:78,STR:91,DRM:80,DRU:74,ZAD:84},
+{eid:104,n:"Iva Grgurić",c:"CRO",a:32,job:"Model & Voditeljica",KAR:86,STR:84,DRM:79,DRU:80,ZAD:72},
+{eid:105,n:"Nadica Zeljković",c:"SRB",a:63,job:"Ugostiteljica",KAR:89,STR:82,DRM:74,DRU:88,ZAD:60},
+{eid:106,n:"Milica Kemez",c:"SRB",a:31,job:"Frizerka & Voditeljica",KAR:84,STR:76,DRM:85,DRU:77,ZAD:70},
+{eid:107,n:"Dejan Dragojević",c:"SRB",a:29,job:"YouTuber",KAR:93,STR:89,DRM:86,DRU:80,ZAD:78},
+{eid:108,n:"Dalila Dragojević",c:"BIH",a:32,job:"TV Voditeljica",KAR:76,STR:87,DRM:96,DRU:64,ZAD:75},
+{eid:109,n:"Aleksandra Nikolić",c:"SRB",a:27,job:"Model",KAR:89,STR:80,DRM:85,DRU:79,ZAD:71},
+{eid:110,n:"Ana Ćurčić",c:"SRB",a:48,job:"Ekonomistica",KAR:85,STR:83,DRM:88,DRU:75,ZAD:68},
+{eid:111,n:"Anita Stanojlović",c:"SRB",a:23,job:"Make-up artist",KAR:87,STR:79,DRM:86,DRU:76,ZAD:73},
+{eid:112,n:"Aneli Ahmić",c:"BIH",a:35,job:"Influencerica",KAR:86,STR:75,DRM:92,DRU:74,ZAD:69},
+{eid:113,n:"Nenad Marinković Gasttozz",c:"SRB",a:33,job:"YouTuber & Reper",KAR:95,STR:88,DRM:90,DRU:91,ZAD:82},
+{eid:114,n:"Anđela Đuričić",c:"MNE",a:27,job:"Frizerka & Voditeljica",KAR:84,STR:82,DRM:89,DRU:72,ZAD:76},
+{eid:115,n:"Stanija Dobrojević",c:"SRB",a:39,job:"Starleta & Model",KAR:91,STR:89,DRM:83,DRU:78,ZAD:80},
+{eid:116,n:"Miljana Kulić",c:"SRB",a:32,job:"Kraljica rijalitija",KAR:87,STR:74,DRM:99,DRU:62,ZAD:64},
+{eid:117,n:"Filip Car",c:"CRO",a:32,job:"Reality zvijezda",KAR:83,STR:81,DRM:97,DRU:73,ZAD:85},
+{eid:118,n:"Maja Marinković",c:"SRB",a:29,job:"Model & Reality ikona",KAR:85,STR:77,DRM:98,DRU:68,ZAD:74},
+{eid:119,n:"Marko Janjušević Janjuš",c:"SRB",a:40,job:"Bivši košarkaš",KAR:90,STR:80,DRM:89,DRU:86,ZAD:84},
+{eid:120,n:"Kristijan Golubović",c:"SRB",a:55,job:"Slikar & Showman",KAR:84,STR:85,DRM:92,DRU:79,ZAD:96},
+{eid:121,n:"Lepi Mića",c:"SRB",a:65,job:"Pjevač & Veteran",KAR:72,STR:94,DRM:93,DRU:85,ZAD:66},
+{eid:122,n:"Miki Đuričić",c:"SRB",a:48,job:"Pčelar iz Kupinova",KAR:88,STR:86,DRM:87,DRU:84,ZAD:70},
+{eid:123,n:"Mensur Ajdarpašić",c:"MNE",a:29,job:"Fitness trener",KAR:86,STR:76,DRM:88,DRU:74,ZAD:93},
+{eid:124,n:"Zvezdan Slavnić",c:"SRB",a:48,job:"Bivši košarkaš",KAR:77,STR:84,DRM:94,DRU:71,ZAD:83},
+{eid:125,n:"Sloba Radanović",c:"SRB",a:35,job:"Pjevač",KAR:89,STR:74,DRM:84,DRU:83,ZAD:82},
+{eid:126,n:"Jovana Tomić Matora",c:"SRB",a:35,job:"Ugostiteljica",KAR:79,STR:85,DRM:88,DRU:87,ZAD:78},
+{eid:127,n:"Stefan Karić",c:"SRB",a:33,job:"Poduzetnik",KAR:85,STR:83,DRM:75,DRU:86,ZAD:87},
+{eid:128,n:"Anđelo Ranković",c:"SRB",a:32,job:"Model & Trener",KAR:86,STR:80,DRM:76,DRU:84,ZAD:89},
+{eid:129,n:"Ivan Marinković",c:"SRB",a:46,job:"Reality veteran",KAR:74,STR:90,DRM:89,DRU:70,ZAD:72},
+{eid:130,n:"Zorica Marković",c:"SRB",a:65,job:"Folk pjevačica",KAR:78,STR:88,DRM:91,DRU:81,ZAD:62},
+{eid:131,n:"Bora Santana",c:"SRB",a:36,job:"Harmonikaš & Voditelj",KAR:82,STR:78,DRM:85,DRU:88,ZAD:76},
+{eid:132,n:"Bane Čolak",c:"SRB",a:32,job:"DJ & Voditelj",KAR:75,STR:82,DRM:81,DRU:83,ZAD:77},
+{eid:133,n:"Tara Simov",c:"MKD",a:25,job:"Model & Pjevačica",KAR:79,STR:71,DRM:95,DRU:65,ZAD:72},
+{eid:134,n:"Nenad Aleksić Sha",c:"SRB",a:44,job:"Reper",KAR:77,STR:72,DRM:93,DRU:73,ZAD:75},
+{eid:135,n:"Marko Đedović",c:"SRB",a:38,job:"Novinar",KAR:76,STR:96,DRM:88,DRU:82,ZAD:68},
+{eid:136,n:"Milena Kačavenda",c:"SRB",a:49,job:"Poduzetnica",KAR:80,STR:86,DRM:91,DRU:76,ZAD:71},
+{eid:137,n:"Uroš Stanić",c:"SRB",a:23,job:"Showman",KAR:81,STR:75,DRM:94,DRU:67,ZAD:66},
+{eid:138,n:"Borislav Terzić Terza",c:"SRB",a:34,job:"Bivši nogometaš",KAR:76,STR:73,DRM:87,DRU:75,ZAD:86},
+{eid:139,n:"Sofija Janićijević",c:"SRB",a:27,job:"Poduzetnica",KAR:81,STR:79,DRM:86,DRU:74,ZAD:72},
+{eid:140,n:"Luka Vujović",c:"SRB",a:35,job:"Poduzetnik",KAR:80,STR:78,DRM:82,DRU:79,ZAD:84},
+{eid:141,n:"Ena Čolić",c:"SRB",a:31,job:"Influencerica",KAR:83,STR:81,DRM:89,DRU:73,ZAD:73},
+{eid:142,n:"Jovan Pejić Peja",c:"SRB",a:25,job:"Student",KAR:84,STR:77,DRM:80,DRU:82,ZAD:83},
+{eid:143,n:"Mateja Matijević",c:"SRB",a:29,job:"Model & Nogometaš",KAR:82,STR:79,DRM:77,DRU:83,ZAD:87},
+{eid:144,n:"Sanja Stanković",c:"SRB",a:32,job:"TV Voditeljica",KAR:81,STR:76,DRM:80,DRU:80,ZAD:74},
+{eid:145,n:"Ana Korać",c:"SRB",a:31,job:"Starleta & Model",KAR:83,STR:75,DRM:82,DRU:79,ZAD:69},
+{eid:146,n:"David Dragojević",c:"SRB",a:36,job:"Fitness trener",KAR:80,STR:77,DRM:78,DRU:81,ZAD:88},
+{eid:147,n:"Vladimir Tomović",c:"MNE",a:42,job:"Sportaš",KAR:82,STR:88,DRM:90,DRU:75,ZAD:95},
+{eid:148,n:"Paula Hublin",c:"CRO",a:26,job:"Pjevačica & Model",KAR:81,STR:78,DRM:86,DRU:76,ZAD:81},
+{eid:149,n:"Fran Pujas",c:"CRO",a:27,job:"Model & Tattoo umjetnik",KAR:85,STR:74,DRM:83,DRU:77,ZAD:79},
+{eid:150,n:"Kenan Tahirović",c:"BIH",a:39,job:"Model",KAR:84,STR:76,DRM:68,DRU:85,ZAD:83},
+{eid:151,n:"Rialda Karahasanović",c:"BIH",a:33,job:"Pjevačica",KAR:81,STR:82,DRM:80,DRU:81,ZAD:76},
+{eid:152,n:"Dino Dizdarević",c:"BIH",a:35,job:"Nogometaš",KAR:79,STR:74,DRM:73,DRU:86,ZAD:88},
+{eid:153,n:"Lazar Čolić Zola",c:"BIH",a:30,job:"DJ",KAR:82,STR:75,DRM:89,DRU:78,ZAD:71},
+{eid:154,n:"Marija Kulić",c:"SRB",a:51,job:"TV Ličnost",KAR:78,STR:89,DRM:94,DRU:72,ZAD:65},
+{eid:155,n:"Nenad Macanović Bebica",c:"SRB",a:36,job:"Poduzetnik",KAR:73,STR:78,DRM:88,DRU:74,ZAD:75},
+{eid:156,n:"Teodora Delić",c:"SRB",a:26,job:"Model",KAR:79,STR:77,DRM:85,DRU:75,ZAD:73},
+{eid:157,n:"Miona Jovanović",c:"SRB",a:26,job:"Pjevačica",KAR:80,STR:76,DRM:84,DRU:76,ZAD:74},
+{eid:158,n:"Stanislav Krofak",c:"CRO",a:37,job:"MMA Borac",KAR:84,STR:81,DRM:77,DRU:80,ZAD:94},
+{eid:159,n:"Maja Kovačević",c:"CRO",a:34,job:"Reality sudionica",KAR:76,STR:74,DRM:85,DRU:75,ZAD:74},
+{eid:160,n:"Aleksandra Subotić",c:"SRB",a:29,job:"Influencerica",KAR:81,STR:77,DRM:89,DRU:73,ZAD:72},
+{eid:161,n:"Mina Vrbaški",c:"SRB",a:26,job:"Model",KAR:79,STR:78,DRM:91,DRU:74,ZAD:75},
+{eid:162,n:"Teodora Džehverović",c:"SRB",a:28,job:"Pop pjevačica",KAR:90,STR:81,DRM:82,DRU:82,ZAD:84},
+{eid:163,n:"Anđela Veštica",c:"SRB",a:34,job:"Reperica",KAR:77,STR:75,DRM:92,DRU:70,ZAD:79},
+{eid:164,n:"Neca TikTok",c:"SRB",a:24,job:"TikTok kreator",KAR:76,STR:74,DRM:87,DRU:75,ZAD:69},
+{eid:165,n:"Bilal Brajlović",c:"BIH",a:26,job:"YouTuber",KAR:81,STR:79,DRM:88,DRU:76,ZAD:80},
+{eid:166,n:"Maja Marinković (All-Star)",c:"SRB",a:29,job:"Reality zvijezda",KAR:86,STR:79,DRM:97,DRU:70,ZAD:75},
+{eid:167,n:"Nikola Orozović",c:"SRB",a:31,job:"Fitness trener",KAR:75,STR:73,DRM:76,DRU:79,ZAD:86},
+{eid:168,n:"Denise Dame",c:"SLO",a:26,job:"YouTuberica",KAR:80,STR:72,DRM:89,DRU:74,ZAD:70},
+{eid:169,n:"Alen Hadrović",c:"SRB",a:36,job:"Ugostitelj",KAR:81,STR:80,DRM:72,DRU:86,ZAD:85},
+{eid:170,n:"Maja Marković",c:"SRB",a:31,job:"Medicinska sestra",KAR:78,STR:75,DRM:81,DRU:78,ZAD:74}
+];
+
+const FN_M=["Luka","Marko","Ivan","Nikola","Stefan","Filip","Matej","Josip","Petar","Aleksandar","Nemanja","Tarik","Amar","Haris","Jan","Rok","Žiga","Dario","Karlo","Lovro","Vuk","Ognjen","Dino","Anže","Damjan","Bojan","Goran","Dejan","Milan","Zoran"];
+const FN_F=["Ana","Ivana","Mia","Sara","Lucija","Elena","Marija","Katarina","Teodora","Milica","Jovana","Nina","Ema","Maja","Lejla","Amina","Nika","Tia","Petra","Dora","Lana","Sofija","Tamara","Hana","Zala","Monika","Jelena","Dragana","Selma","Urška"];
+const LN_ALL=["Horvat","Kovačić","Jovanović","Petrović","Nikolić","Babić","Marković","Tomić","Novak","Kovačević","Hodžić","Delić","Vuković","Matić","Đorđević","Stojanović","Radić","Šimić","Kralj","Zupan","Vidmar","Savić","Ilić","Pavlović","Božić","Perić","Knez","Begić","Popović","Ristić"];
+const JOBS=["Influencer/ica","Fitness trener","Konobar/ica","Student/ica prava","Model","Frizer/ka","DJ & Glazbenik","Poduzetnik","Kuhar/ica","TikTok zvijezda","Novinar/ka","Kaskader","Make-up artist","Bivši sportaš","Pjevač/ica","Programer","Menadžer kluba","Glumac/ica"];
+const NAT_LIST=["CRO","SRB","BIH","SLO","MNE","MKD"];
+const NAT_FULL={CRO:"Hrvatska",SRB:"Srbija",BIH:"Bosna i Hercegovina",SLO:"Slovenija",MNE:"Crna Gora",MKD:"Sjeverna Makedonija"};
+
+const SPONSORS={
+  tv:{name:"TV Voditeljica / Voditelj",bonus:{KAR:2,DRU:1},desc:"Trajni +2 Karizma, +1 Društvenost"},
+  fashion:{name:"Modni Brend Ambasador",bonus:{KAR:1,DRM:2},desc:"Trajni +1 Karizma, +2 Drama"},
+  podcast:{name:"Vlastiti Hit Podcast",bonus:{STR:2,DRM:1},desc:"Trajni +2 Strategija, +1 Drama"},
+  fit:{name:"Fitness & Suplementi",bonus:{ZAD:3},desc:"Trajni +3 Zadaci/Izdržljivost"},
+  energy:{name:"Energy Drink Lice",bonus:{KAR:1,ZAD:1,DRM:1},desc:"Trajni +1 KAR, +1 ZAD, +1 DRM"}
+};
+
+const TACTICS=[
+  {id:"emo",title:"💖 Igraj na emocije",desc:"+Karizma kod publike, ali saveznici sumnjaju"},
+  {id:"drama",title:"🔥 Svađa za crnim stolom",desc:"Ogroman skok u Drami & fokusu, ali navlačiš nominacije"},
+  {id:"nice",title:"🤝 Pomaži svima i šuti",desc:"Manje nominacija sustanara, ali slabiji rast publike"},
+  {id:"schem",title:"🧠 Tajno lobiranje",desc:"Jača utjecaj tvog saveza na nominacije"}
+];
+
+const WEEK_TYPES={
+  NORM:"Standardno izbacivanje (1 ispada)",
+  DBL:"Dvostruko izbacivanje (2 ispadaju)",
+  FAKE:"Lažne nominacije (Tajna soba)",
+  HELL:"Tjedan pakla (Eksplozija drame)",
+  FAM:"Pisma obitelji (Emocije & Karizma)",
+  BACK:"Povratak otpisanog (Wildcard)",
+  CHAIN:"Lanac spasa (Lančani imunitet)",
+  PAIRS:"Tjedan parova (Sijamski blizanci)",
+  FACE:"Glasovi licem u lice (Javno glasanje)",
+  TRUTH:"Detektor laži (Tjedan istine)",
+  CAMP:"Izolacija u vrtu (Kamp bez luksuza)",
+  SERV:"Sluge i Gospodari (Zamjena uloga)",
+  SILENCE:"Tjedan tišine (Kazneni glasovi)",
+  PANDORA:"Pandorina kutija (Nasumični obrat)",
+  MARA:"Super-zadatak maraton (HoH bira sve nom.)",
+  ALLIN:"Posljednja šansa (Svi osim HoH-a nominirani)",
+  FIN:"🏆 VELIKO FINALE (Top 3)"
+};
+
+const RANDOM_WEEK_POOL=[
+  {l:"Tjedan pakla (Bez luksuza)",t:"HELL",elim:1},
+  {l:"Tajne iz Ispovjedaonice",t:"NORM",elim:1},
+  {l:"Lanac spasa (Lančani imunitet)",t:"CHAIN",elim:1},
+  {l:"Tjedan parova (Sijamski blizanci)",t:"PAIRS",elim:1},
+  {l:"Glasovi licem u lice",t:"FACE",elim:1},
+  {l:"Tjedan istine (Detektor laži)",t:"TRUTH",elim:1},
+  {l:"Izolacija u vrtu (Kamp)",t:"CAMP",elim:1},
+  {l:"Sluge i Gospodari",t:"SERV",elim:1},
+  {l:"Tjedan tišine (Zabrana priče)",t:"SILENCE",elim:1},
+  {l:"Pandorina kutija",t:"PANDORA",elim:1},
+  {l:"Super-zadatak maraton",t:"MARA",elim:1},
+  {l:"Obiteljski posjet (Ulazak gostiju)",t:"FAM",elim:1},
+  {l:"Pisma obitelji izvana",t:"FAM",elim:1},
+  {l:"Posljednja šansa (All-In)",t:"ALLIN",elim:1},
+  {l:"Dvostruki udar (2 ispadaju)",t:"DBL",elim:2},
+  {l:"Lažne nominacije (Tajna soba)",t:"FAKE",elim:0}
+];
+
+function buildDefaultCal(){
+  return [
+    {l:"1. Tjedan — Ulazak & Prvi dojam",t:"NORM"},
+    {l:"2. Tjedan — Podjela na bogate i siromašne",t:"NORM"},
+    {l:"3. Tjedan — Tjedan pakla (Bez luksuza)",t:"HELL"},
+    {l:"4. Tjedan — Lanac spasa (Lančani imunitet)",t:"CHAIN"},
+    {l:"5. Tjedan — Prvo dvostruko izbacivanje",t:"DBL"},
+    {l:"6. Tjedan — Lažne nominacije (Tajna soba)",t:"FAKE"},
+    {l:"7. Tjedan — Tjedan parova (Sijamski blizanci)",t:"PAIRS"},
+    {l:"8. Tjedan — Pisma obitelji izvana",t:"FAM"},
+    {l:"9. Tjedan — Povratak otpisanog (Wildcard)",t:"BACK"},
+    {l:"10. Tjedan — Pandorina kutija",t:"PANDORA"},
+    {l:"11. Tjedan — Drugo dvostruko izbacivanje",t:"DBL"},
+    {l:"12. Tjedan — Glasovi licem u lice",t:"FACE"},
+    {l:"13. Tjedan — Detektor laži (Tjedan istine)",t:"TRUTH"},
+    {l:"14. Tjedan — Super-zadatak maraton",t:"MARA"},
+    {l:"15. Tjedan — Zadnje izbacivanje pred Finale (Top 3)",t:"DBL"},
+    {l:"16. Tjedan — 🏆 VELIKO FINALE (Top 3)",t:"FIN"}
+  ];
+}
+
+function buildRandomCal(targetElims=17){
+  let cal=[{l:"1. Tjedan — Ulazak & Prvi dojam",t:"NORM"}];
+  let elims=1, wkNum=2, hasBack=false;
+  while(elims < targetElims){
+    let rem = targetElims - elims;
+    let pool = RANDOM_WEEK_POOL.filter(x=>{
+      if(x.elim > rem)return false;
+      if(x.t==='FAKE' && rem<=2)return false;
+      return true;
+    });
+    if(!hasBack && elims>=4 && rem>=2 && Math.random()<0.35){
+      cal.push({l:`${wkNum}. Tjedan — Povratak otpisanog (Wildcard)`,t:"BACK"});
+      elims -= 1; hasBack=true; wkNum++; continue;
+    }
+    let pick = pool[Math.floor(Math.random()*pool.length)] || {l:"Standardni tjedan",t:"NORM",elim:1};
+    cal.push({l:`${wkNum}. Tjedan — ${pick.l}`,t:pick.t});
+    elims += pick.elim; wkNum++;
+    if(wkNum>22)break;
+  }
+  cal.push({l:`${wkNum}. Tjedan — 🏆 VELIKO FINALE (Top 3)`,t:"FIN"});
+  return cal;
+}
+
+function makeCandFromTemplate(tpl,isMain=0){
+  return {
+    id: tpl.eid || (Date.now()+Math.random()),
+    n: tpl.n, c: tpl.c, a: tpl.a, job: tpl.job,
+    KAR: tpl.KAR, STR: tpl.STR, DRM: tpl.DRM, DRU: tpl.DRU, ZAD: tpl.ZAD,
+    isPrimary: isMain, m: isMain,
+    inHouse: true, evicted: false, evWeek: 0, evPct: 0,
+    pop: 50 + Math.floor(Math.random()*16)-8,
+    sznVotes: 0, sznHoh: 0, sznVeto: 0, sznNom: 0, sznSurv: 0, sznDrm: 0,
+    allies: [], prot: "none", goldImm: false, goldUsed: false, prodFav: false, spon: null,
+    car: {wins:0, finals:0, seasons:0, hoh:0, veto:0, nom:0, surv:0, drm:0, totVotes:0, log:[], diary:[]}
+  };
+}
+
+function genRandomCand(idx,isMain=0){
+  let isF=Math.random()<0.5;
+  let fn=isF?FN_F[Math.floor(Math.random()*FN_F.length)]:FN_M[Math.floor(Math.random()*FN_M.length)];
+  let ln=LN_ALL[Math.floor(Math.random()*LN_ALL.length)];
+  let c=NAT_LIST[Math.floor(Math.random()*NAT_LIST.length)];
+  let job=JOBS[Math.floor(Math.random()*JOBS.length)];
+  let age=Math.floor(Math.random()*24)+20;
+  let r=()=>Math.floor(Math.random()*44)+46;
+  return makeCandFromTemplate({
+    eid: Date.now()+idx+Math.random(),
+    n: fn+" "+ln, c, a: age, job,
+    KAR: r(), STR: r(), DRM: r(), DRU: r(), ZAD: r()
+  }, isMain);
+}
+
+function resetPlayerForSeason(obj,isActiveM){
+  let cp=JSON.parse(JSON.stringify(obj));
+  cp.m=isActiveM?1:0;
+  cp.inHouse=true; cp.evicted=false; cp.evWeek=0; cp.evPct=0;
+  cp.pop=50 + Math.floor(Math.random()*14)-7;
+  cp.sznVotes=0; cp.sznHoh=0; cp.sznVeto=0; cp.sznNom=0; cp.sznSurv=0; cp.sznDrm=0;
+  cp.allies=[]; cp.goldUsed=false;
+  return cp;
+}
+
+function pickRandomElita(count, excludeNames, allTimeList){
+  let ex=excludeNames || new Set();
+  let at=Array.isArray(allTimeList) ? allTimeList : [];
+  let pool=ELITA_POOL.filter(x=>!ex.has(x.n));
+  for(let i=pool.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [pool[i],pool[j]]=[pool[j],pool[i]];
+  }
+  return pool.slice(0,count).map(tpl=>{
+    let existing=at.find(a=>a.n===tpl.n);
+    if(existing)return resetPlayerForSeason(existing,false);
+    return makeCandFromTemplate(tpl,0);
+  });
+}
+
+function createInitialCast(){
+  let me=genRandomCand(0,1);
+  me.n="Marko Horvat"; me.c="CRO"; me.a=25; me.job="Fitness trener";
+  me.KAR=70; me.STR=70; me.DRM=68; me.DRU=70; me.ZAD=70;
+  let stars=pickRandomElita(19, new Set([me.n]), []);
+  return [me, ...stars];
+}
+
+const STORAGE_KEY='bbRealityPro_v5';
+let sCol='pop',sDir=-1,hCol='wins',hDir=-1,listMode='house';
+let savedD=null;
+try{savedD=JSON.parse(localStorage.getItem(STORAGE_KEY))}catch(e){}
+
+let D=(savedD && Array.isArray(savedD.cast) && savedD.cast.length>0 && Array.isArray(savedD.cal) && savedD.cal.length>0)
+  ? savedD
+  : {
+      s:1, w:0, dark:false, tactic:'emo',
+      primaryId: null,
+      sznFinished: false,
+      cal: buildDefaultCal(),
+      cast: createInitialCast(),
+      allTime: [],
+      hist: [],
+      news: [],
+      votingLog: [],
+      sznRec: {topVotes:{n:'-',v:0},closest:{n:'-',v:0},lowest:{n:'-',v:100}},
+      stepState: null
+    };
+
+if(!Array.isArray(D.allTime))D.allTime=[];
+if(!Array.isArray(D.hist))D.hist=[];
+if(!Array.isArray(D.news))D.news=[];
+if(!Array.isArray(D.votingLog))D.votingLog=[];
+if(!D.primaryId && D.cast[0]){
+  D.primaryId=D.cast[0].id;
+  D.cast[0].isPrimary=1;
+}
+
+function syncAllTime(){
+  D.cast.forEach(c=>{
+    let idx=D.allTime.findIndex(x=>x.id===c.id);
+    if(idx>=0)D.allTime[idx]=JSON.parse(JSON.stringify(c));
+    else D.allTime.push(JSON.parse(JSON.stringify(c)));
+  });
+}
+syncAllTime();
+
+function applyTheme(){
+  document.body.classList.toggle('dark',!!D.dark);
+  let b=document.getElementById('thmBtn');
+  if(b)b.innerText=D.dark?'☀️ Light':'🌙 Dark';
+}
+function togDark(){D.dark=!D.dark;applyTheme();sv()}
+
+function activeHouse(){return D.cast.filter(c=>c.inHouse&&!c.evicted)}
+function activePlayer(){return D.cast.find(c=>c.m===1)}
+function primaryCand(){
+  return D.cast.find(c=>c.id===D.primaryId) || D.allTime.find(c=>c.id===D.primaryId) || D.cast.find(c=>c.isPrimary===1);
+}
+function cLink(c){
+  let tag=c.id===D.primaryId?'⭐ ':(c.m?'🎮 ':'');
+  return `<span class="sk-link" onclick="openProfile(${c.id})">${tag}${c.n}</span>`;
+}
+function addNews(txt,bg){D.news.unshift({s:D.s,w:D.w+1,txt,bg:bg||'var(--box-bg)'});if(D.news.length>45)D.news.length=45}
+function addDiary(c,txt){
+  if(!c.car)c.car={wins:0,finals:0,seasons:0,hoh:0,veto:0,nom:0,surv:0,drm:0,totVotes:0,log:[],diary:[]};
+  if(!c.car.diary)c.car.diary=[];
+  c.car.diary.push({s:D.s,w:D.w+1,txt});
+}
+
+function effStat(c,k){
+  let v=c[k]||50;
+  if(c.spon&&SPONSORS[c.spon]&&SPONSORS[c.spon].bonus[k])v=Math.min(99,v+SPONSORS[c.spon].bonus[k]);
+  return v;
+}
+
+function calcPopShares(){
+  let act=activeHouse();
+  if(!act.length)return [];
+  let raw=act.map(c=>{
+    let score=c.pop + effStat(c,'KAR')*0.45 + effStat(c,'DRM')*0.35 + effStat(c,'DRU')*0.15;
+    if(c.m&&c.prodFav)score+=18;
+    let weight=Math.pow(Math.max(10,score),2.2);
+    return {c,val:weight};
+  });
+  let sum=raw.reduce((a,b)=>a+b.val,0)||1;
+  return raw.map(x=>({c:x.c,pct:+(x.val/sum*100).toFixed(1)})).sort((a,b)=>b.pct-a.pct);
+}
+
+function drawTop3(){
+  let box=document.getElementById('top3Box');
+  if(!box)return;
+  let shares=calcPopShares().slice(0,3);
+  const medals=['🥇 1. Favorit publike','🥈 2. Favorit publike','🥉 3. Favorit publike'];
+  box.innerHTML=shares.map((x,i)=>`
+    <div class="rec-box" style="border-top-color:${i===0?'#eab308':(i===1?'#94a3b8':'#d97706')}">
+      <small>${medals[i]}</small>
+      <strong>${cLink(x.c)} (${fTxt(x.c.c)})</strong>
+      <span>Podrška: ${x.pct}% • KAR ${effStat(x.c,'KAR')} | DRM ${effStat(x.c,'DRM')}</span>
+    </div>
+  `).join('');
+}
+
+function sv(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(D))}catch(e){}
+  applyTheme();
+  let inCnt=activeHouse().length;
+  document.getElementById('mainTitle').innerText=`👁️ Veliki Brat & Elita — Sezona ${D.s} (${2025+D.s})`;
+  document.getElementById('hdr').innerText=`Sezona ${D.s} • Tjedan: ${D.w}/${D.cal.length} • U kući: ${inCnt} stanara`;
+  document.getElementById('nsBtn').disabled=!D.sznFinished;
+
+  if(D.sznFinished){
+    document.getElementById('nxt').innerHTML='🏆 Veliko finale je završeno! Kliknite "Završi & Nova Sezona" za nastavak karijere.';
+  }else if(inCnt<=3 || (D.cal[D.w] && D.cal[D.w].t==='FIN')){
+    document.getElementById('nxt').innerHTML=`🏆 <b>VELIKO FINALE SEZONE ${D.s} (Top 3)!</b>`;
+  }else{
+    let cur=D.cal[D.w] || D.cal[0];
+    document.getElementById('nxt').innerHTML=`Tjedan ${D.w+1}/${D.cal.length}: <b>${cur.l}</b> — <span style="color:#38bdf8">${WEEK_TYPES[cur.t]||cur.t}</span>`;
+  }
+  document.getElementById('cal').innerHTML=D.cal.map((c,i)=>`
+    <span class="ci ${c.t==='FIN'?'fin':(c.t!=='NORM'?'maj':'')} ${i<D.w?'done':(i===D.w&&!D.sznFinished?'next':'')}">
+      ${i+1}. ${c.l}
+    </span>
+  `).join('');
+  drawTop3();
+  renderInteractiveStage();
+}
+
+function tab(id,b){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));
+  document.querySelectorAll('.tb').forEach(x=>x.classList.remove('act'));
+  document.getElementById(id).classList.add('act');
+  b.classList.add('act');
+  if(id==='t2'){drawAllies();drawSt()}
+  if(id==='t3')drawEd();
+  if(id==='t4')drawCal();
+  if(id==='t5')drawHof();
+  if(id==='t6')drawProf();
+  if(id==='t7')drawNews();
+}
+
+function renderInteractiveStage(){
+  let bar=document.getElementById('stepBar');
+  let area=document.getElementById('stageArea');
+  if(!bar||!area)return;
+  let act=activeHouse();
+
+  if(D.sznFinished){
+    bar.innerHTML='';
+    area.innerHTML=`<button class="btn by" onclick="openNewSznModal()">🎬 Završi Sezonu ${D.s} & Pripremi sljedeću</button>`;
+    return;
+  }
+
+  let wk=D.cal[D.w] || {l:"Veliko Finale",t:"FIN"};
+  let isFinal=(act.length<=3 || wk.t==='FIN');
+  if(isFinal){
+    bar.innerHTML=`<span class="step-pill act">🏆 VELIKO FINALE (Top ${act.length})</span>`;
+    area.innerHTML=`<p>Finalisti u kući: <b>${act.map(x=>x.n).join(', ')}</b>. Klikni gumb ispod za otvaranje finalnog glasanja publike!</p>
+    <button class="btn bg" onclick="runFinale()">🏆 Otkrij pobjednika Sezone ${D.s}!</button>`;
+    return;
+  }
+
+  let st=D.stepState;
+  let stepNum=st ? st.step : 0;
+  const stepNames=["1. Taktika & HoH Izazov","2. Nominacije stanara","3. Zlatni Veto (PoV)","4. Večer izbacivanja"];
+  bar.innerHTML=stepNames.map((nm,idx)=>`
+    <span class="step-pill ${idx<stepNum?'done':(idx===stepNum?'act':'')}">${nm}</span>
+  `).join('');
+
+  let me=activePlayer();
+  let meAlive=(me && !me.evicted);
+
+  if(stepNum===0){
+    let tacHtml=meAlive ? `
+      <div style="font-size:13px;font-weight:bold;margin-bottom:4px">🎙️ Tvoj potez u Ispovjedaonici za ${D.w+1}. tjedan (${me.n}):</div>
+      <div class="tactic-grid">`+TACTICS.map(t=>`
+        <div class="tac-btn ${D.tactic===t.id?'sel':''}" onclick="D.tactic='${t.id}';sv()">
+          <strong>${t.title}</strong><small>${t.desc}</small>
+        </div>
+      `).join('')+`</div>` : `<p style="color:var(--muted);font-size:13px">Tvoj igrač je izbačen — prati nastavak sezone kao gledatelj.</p>`;
+
+    area.innerHTML=`${tacHtml}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn bg" onclick="step1_HoH()">👑 Započni tjedan & Izazov za Kapetana kuće (HoH)</button>
+      <button class="btn bd" onclick="quickSimRestOfSeason()">⏩ Brzo simuliraj cijeli ostatak sezone</button>
+    </div>`;
+    return;
+  }
+
+  if(stepNum===1){
+    let hoh=D.cast.find(x=>x.id===st.hohId) || act[0];
+    if(!meAlive){
+      area.innerHTML=`<p>Kapetan kuće (HoH) je <b>${hoh.n}</b>. Klikni za nastavak na nominacije stanara.</p>
+      <button class="btn bg" onclick="step2_Nominations([])">🗳️ Nastavi na nominacije stanara</button>`;
+      return;
+    }
+    let isMeHoH=(hoh.id===me.id);
+    let validTargets=act.filter(x=>x.id!==me.id && x.id!==hoh.id && !(me.allies||[]).includes(x.id));
+    if(validTargets.length<2)validTargets=act.filter(x=>x.id!==me.id && x.id!==hoh.id);
+
+    let titleTxt=isMeHoH
+      ? `👑 Ti si Kapetan kuće (HoH)! Odaberi <b>2 stanara</b> koje izravno šalješ na klupu za nominacije:`
+      : `🎙️ Ispovjedaonica: Kapetan kuće je <b>${hoh.n}</b> (ima imunitet). Odaberi <b>2 stanara</b> kojima daješ glasove za nominaciju (saveznici su zaštićeni):`;
+
+    area.innerHTML=`
+      <div style="background:var(--box-bg);border:1px solid #1e88e5;padding:12px;border-radius:8px">
+        <p style="margin-top:0">${titleTxt}</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr))">
+          <div>
+            <small>1. Nominacija (1 glas):</small>
+            <select id="myNom1" onchange="syncNomSelects()">
+              ${validTargets.map((t,i)=>`<option value="${t.id}" ${i===0?'selected':''}>${t.n} (${t.c} • DRM ${t.DRM})</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <small>2. Nominacija (1 glas):</small>
+            <select id="myNom2">
+              ${validTargets.map((t,i)=>`<option value="${t.id}" ${i===1?'selected':''}>${t.n} (${t.c} • DRM ${t.DRM})</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <button class="btn bg" onclick="submitMyNominations()">✅ Potvrdi moje nominacije</button>
+      </div>
+    `;
+    return;
+  }
+
+  if(stepNum===2){
+    area.innerHTML=`
+      <div style="background:var(--box-bg);border:1px solid #6366f1;padding:12px;border-radius:8px">
+        <p style="margin-top:0">🔑 Nominacije su završene! Slijedi <b>Izazov za Zlatni Veto (PoV)</b> — pobjednik može skinuti jednog nominiranog s klupe!</p>
+        <button class="btn bp" onclick="step3_Veto()">🔑 Odigraj izazov za Zlatni Veto</button>
+      </div>
+    `;
+    return;
+  }
+
+  if(stepNum===25){
+    let noms=st.nomineeIds.map(id=>D.cast.find(x=>x.id===id)).filter(Boolean);
+    area.innerHTML=`
+      <div style="background:var(--mine-bg);border:2px solid #3b82f6;padding:12px;border-radius:8px">
+        <p style="margin-top:0">🔑 <b>OSVOJIO SI ZLATNI VETO!</b> Želiš li iskoristiti Veto i spasiti jednog nominiranog stanara s klupe?</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="vetoSaveSel" style="max-width:280px">
+            <option value="none">❌ Ne koristi Veto (Ostavi nominacije kakve jesu)</option>
+            ${noms.map(n=>`<option value="${n.id}">🛡️ Spasi: ${n.n} (${n.c})</option>`).join('')}
+          </select>
+          <button class="btn bg" onclick="applyPlayerVeto()">✅ Potvrdi odluku za Veto</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if(stepNum===26){
+    let savedC=D.cast.find(x=>x.id===st.vetoSavedId);
+    let vetoW=D.cast.find(x=>x.id===st.vetoId);
+    let repPool=act.filter(x=>x.id!==me.id && x.id!==vetoW.id && !st.nomineeIds.includes(x.id) && !(me.allies||[]).includes(x.id));
+    if(!repPool.length)repPool=act.filter(x=>x.id!==me.id && x.id!==vetoW.id && !st.nomineeIds.includes(x.id));
+    area.innerHTML=`
+      <div style="background:var(--mine-bg);border:2px solid #eab308;padding:12px;border-radius:8px">
+        <p style="margin-top:0">👑 <b>${vetoW.n}</b> je iskoristio Veto i spasio <b>${savedC?savedC.n:'nominiranog'}</b>! Kao Kapetan kuće (HoH), odaberi <b>zamjenskog stanara</b> za nominacije:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="hohRepSel" style="max-width:280px">
+            ${repPool.map(r=>`<option value="${r.id}">${r.n} (${r.c} • DRM ${r.DRM})</option>`).join('')}
+          </select>
+          <button class="btn bg" onclick="applyPlayerHohReplacement()">✅ Postavi zamjenu na klupu</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if(stepNum===3){
+    let noms=st.nomineeIds.map(id=>D.cast.find(x=>x.id===id)).filter(Boolean);
+    area.innerHTML=`
+      <div style="background:var(--ev-bg);border:2px solid #ef4444;padding:12px;border-radius:8px">
+        <p style="margin-top:0;color:var(--ev-txt)"><b>📺 VEČER IZBACIVANJA UŽIVO!</b> Na klupi za izbacivanje su: <b>${noms.map(x=>x.n).join(', ')}</b>. Linije su zatvorene!</p>
+        <button class="btn br" style="font-size:15px;padding:12px 18px" onclick="step4_Eviction()">🗳️ Otkrij glasove publike & Izbacivanje</button>
+      </div>
+    `;
+    return;
+  }
+}
+
+function syncNomSelects(){
+  let s1=document.getElementById('myNom1'),s2=document.getElementById('myNom2');
+  if(!s1||!s2)return;
+  if(s1.value===s2.value){
+    for(let opt of s2.options){
+      if(opt.value!==s1.value){s2.value=opt.value;break}
+    }
+  }
+}
+
+function step1_HoH(){
+  let act=activeHouse();
+  if(act.length<=3){runFinale();return}
+  let wk=D.cal[D.w];
+  let me=activePlayer();
+  let evLog=[];
+
+  if(me && !me.evicted){
+    if(D.tactic==='emo'){me.pop+=8;evLog.push(`💖 <b>${me.n}</b> je otvorio dušu u Ispovjedaonici i osvojio simpatije publike (+8 podrške).`)}
+    else if(D.tactic==='drama'){me.pop+=12;me.sznDrm++;me.car.drm++;evLog.push(`🔥 <b>${me.n}</b> je izazvao žestoku svađu za crnim stolom! Gledanost leti u nebo, ali stanari su bijesni.`)}
+    else if(D.tactic==='nice'){me.pop+=2;evLog.push(`🤝 <b>${me.n}</b> je cijeli tjedan pomagao u kući i izbjegavao sukobe.`)}
+    else if(D.tactic==='schem'){me.pop+=4;evLog.push(`🧠 <b>${me.n}</b> je tajno lobirao po kutovima imanja prije nominacija.`)}
+  }
+
+  let dramaMult=(wk.t==='HELL'||wk.t==='CAMP')?2.2:1;
+  act.forEach(c=>{
+    if(Math.random()*100 < effStat(c,'DRM')*0.32*dramaMult && (!c.m || D.tactic!=='drama')){
+      c.sznDrm++; c.car.drm++;
+      c.pop+=(Math.random()<0.65 ? 7 : -5);
+      if(evLog.length<4){
+        let target=act.filter(x=>x.id!==c.id)[Math.floor(Math.random()*(act.length-1))];
+        if(target)evLog.push(`⚡ Sukob za crnim stolom: <b>${c.n}</b> i <b>${target.n}</b> žestoko su se posvađali pred kamerama!`);
+      }
+    }
+    if(wk.t==='FAM')c.pop += Math.round(effStat(c,'KAR')*0.1);
+    if(wk.t==='TRUTH')c.pop += (Math.random() < (effStat(c,'DRU')/100)) ? 6 : -6;
+  });
+
+  if(wk.t==='FAM')evLog.unshift(`✉️ Stigla su pisma obitelji! Emotivni trenuci podigli su podršku najkarizmatičnijim stanarima.`);
+  if(wk.t==='TRUTH')evLog.unshift(`📟 <b>DETEKTOR LAŽI!</b> Stanari su odgovarali na neugodna pitanja na poligrafu.`);
+  if(wk.t==='CAMP')evLog.unshift(`⛺ <b>IZOLACIJA U VRTU!</b> Pola kuće spava vani bez hrane — nervoza raste.`);
+  if(wk.t==='SERV')evLog.unshift(`👑 <b>SLUGE I GOSPODARI!</b> Najmanje popularni stanari moraju služiti favorite publike.`);
+
+  if(wk.t==='BACK'){
+    let evPool=D.cast.filter(c=>c.evicted);
+    if(evPool.length>0){
+      evPool.sort((a,b)=>b.pop-a.pop);
+      let retC=evPool[0];
+      retC.evicted=false; retC.inHouse=true; retC.pop+=10;
+      addDiary(retC,`🔄 Vraćen u kuću glasovima publike (Wildcard u ${D.w+1}. tjednu Sezone ${D.s})!`);
+      evLog.unshift(`🔄 <b>OBRAT!</b> Publika je glasanjem vratila <b>${retC.n}</b> natrag u kuću!`);
+      addNews(`🔄 <b>${retC.n}</b> se vratio u kuću glasovima publike!`,'var(--mine-bg)');
+      act=activeHouse();
+    }
+  }
+
+  let hohWinner=[...act].sort((a,b)=>(effStat(b,'ZAD')+Math.random()*30)-(effStat(a,'ZAD')+Math.random()*30))[0];
+  hohWinner.sznHoh++; hohWinner.car.hoh++; hohWinner.pop+=5;
+  evLog.unshift(`👑 <b>${hohWinner.n}</b> je pobijedio u izazovu i postao <b>Kapetan kuće (HoH)</b> s imunitetom!`);
+
+  if(Math.random()<0.35 && act.length>5){
+    let poolAI=act.filter(x=>!x.m && x.allies.length<2);
+    if(poolAI.length>=2){
+      let a1=poolAI[0], a2=poolAI[1];
+      if(!a1.allies.includes(a2.id)){
+        a1.allies.push(a2.id); a2.allies.push(a1.id);
+        addNews(`🤝 Tajni dogovor: <b>${a1.n}</b> i <b>${a2.n}</b> sklopili su savez u kući!`);
+      }
+    }
+  }
+
+  D.stepState={step:1,hohId:hohWinner.id,vetoId:null,vetoSavedId:null,evLog,nomVotes:{},voterBreakdown:[],nomineeIds:[]};
+  sv();
+  document.getElementById('res').innerHTML=`
+    <h3 style="margin-top:0">👑 Korak 1: Događanja u kući & HoH Izazov (${wk.l})</h3>
+    <ul style="margin:6px 0 0 18px;padding:0">${evLog.map(e=>`<li style="margin-bottom:5px">${e}</li>`).join('')}</ul>
+    <p style="margin-bottom:0;color:#38bdf8;font-weight:bold">➡️ Sada odaberi svoje nominacije u okviru iznad!</p>
+  `;
+}
+
+function submitMyNominations(){
+  let n1=+document.getElementById('myNom1').value;
+  let n2=+document.getElementById('myNom2').value;
+  if(n1===n2){alert('Moraš odabrati dva različita stanara!');return}
+  step2_Nominations([n1,n2]);
+}
+
+function step2_Nominations(myPicks){
+  let act=activeHouse();
+  let wk=D.cal[D.w];
+  let st=D.stepState;
+  let hoh=D.cast.find(x=>x.id===st.hohId);
+  let me=activePlayer();
+
+  let nomVotes={};
+  act.forEach(c=>nomVotes[c.id]=0);
+  let breakdown=[];
+
+  let nomCount=(wk.t==='DBL' && act.length>4) ? Math.min(4,act.length-1) : Math.min(3,act.length-1);
+  let eligible=act.filter(c=>c.id!==hoh.id);
+
+  if(wk.t==='ALLIN'){
+    st.nomineeIds=eligible.map(x=>x.id);
+    st.evLog.unshift(`🚨 <b>POSLJEDNJA ŠANSA (ALL-IN)!</b> Svi stanari osim Kapetana kuće (${hoh.n}) idu direktno na glasanje publike!`);
+  }else if(wk.t==='CHAIN'){
+    let chainPool=[...eligible];
+    let curSaver=hoh;
+    while(chainPool.length>nomCount){
+      chainPool.sort((a,b)=>{
+        let allyA=(curSaver.allies||[]).includes(a.id)?50:0;
+        let allyB=(curSaver.allies||[]).includes(b.id)?50:0;
+        return (allyB+effStat(b,'DRU')+Math.random()*25)-(allyA+effStat(a,'DRU')+Math.random()*25);
+      });
+      curSaver=chainPool.shift();
+    }
+    st.nomineeIds=chainPool.map(x=>x.id);
+    st.evLog.unshift(`⛓️ <b>LANAC SPASA!</b> Lančanim spašavanjem na dnu su ostali neizabrani: <b>${chainPool.map(x=>x.n).join(', ')}</b>!`);
+  }else if(wk.t==='MARA' || (hoh.m && myPicks.length===2)){
+    if(hoh.m && myPicks.length===2){
+      st.nomineeIds=[...myPicks];
+      if(nomCount>2){
+        let rest=eligible.filter(x=>!st.nomineeIds.includes(x.id) && !(hoh.allies||[]).includes(x.id));
+        rest.slice(0,nomCount-2).forEach(r=>st.nomineeIds.push(r.id));
+      }
+      st.evLog.unshift(`👑 Kao Kapetan kuće, <b>${hoh.n}</b> je izravno nominirao: <b>${st.nomineeIds.map(id=>D.cast.find(x=>x.id===id).n).join(', ')}</b>.`);
+    }else{
+      let targets=eligible.filter(x=>!(hoh.allies||[]).includes(x.id));
+      if(targets.length<nomCount)targets=eligible;
+      targets.sort((a,b)=>(effStat(b,'DRM')+Math.random()*25)-(effStat(a,'DRM')+Math.random()*25));
+      st.nomineeIds=targets.slice(0,nomCount).map(x=>x.id);
+      st.evLog.unshift(`🏃 <b>SUPER-ZADATAK MARATON!</b> HoH <b>${hoh.n}</b> sam je odabrao sve nominirane: <b>${st.nomineeIds.map(id=>D.cast.find(x=>x.id===id).n).join(', ')}</b>.`);
+    }
+  }else{
+    act.forEach(voter=>{
+      let picks=[];
+      if(voter.m && myPicks.length===2){
+        picks=myPicks.map(id=>D.cast.find(x=>x.id===id)).filter(Boolean);
+      }else{
+        let targets=eligible.filter(t=>t.id!==voter.id && !(voter.allies||[]).includes(t.id));
+        if(targets.length<2)targets=eligible.filter(t=>t.id!==voter.id);
+        targets.sort((a,b)=>{
+          let sA=effStat(a,'DRM')*0.6 - effStat(a,'DRU')*0.5 + (a.m&&D.tactic==='drama'?18:0) + (a.m&&D.tactic==='nice'?-12:0) + Math.random()*35;
+          let sB=effStat(b,'DRM')*0.6 - effStat(b,'DRU')*0.5 + (b.m&&D.tactic==='drama'?18:0) + (b.m&&D.tactic==='nice'?-12:0) + Math.random()*35;
+          return sB-sA;
+        });
+        picks=targets.slice(0,2);
+      }
+      picks.forEach(p=>{nomVotes[p.id]=(nomVotes[p.id]||0)+1});
+      breakdown.push({voter:voter.n,isMe:voter.m,targets:picks.map(p=>p.n).join(', ')});
+    });
+
+    if(wk.t==='SILENCE'){
+      let unlucky=eligible[Math.floor(Math.random()*eligible.length)];
+      if(unlucky){nomVotes[unlucky.id]+=2;st.evLog.unshift(`🤫 <b>TJEDAN TIŠINE!</b> <b>${unlucky.n}</b> je prekršio zabranu govora i dobio +2 kaznena glasa!`)}
+    }
+    if(wk.t==='FACE')st.evLog.unshift(`🗣️ <b>GLASOVI LICEM U LICE!</b> Stanari su javno za stolom izrekli koga nominiraju!`);
+
+    eligible.sort((a,b)=>(nomVotes[b.id]-nomVotes[a.id]) || (effStat(b,'DRM')-effStat(a,'DRM')));
+    st.nomineeIds=eligible.slice(0,nomCount).map(x=>x.id);
+  }
+
+  if(wk.t==='PAIRS' && st.nomineeIds.length>0 && act.length>4){
+    let partner=eligible.find(x=>!st.nomineeIds.includes(x.id));
+    if(partner){st.nomineeIds.push(partner.id);st.evLog.unshift(`👯 <b>TJEDAN PAROVA!</b> U nominacije je povučen i <b>${partner.n}</b>!`)}
+  }
+
+  if(me && st.nomineeIds.includes(me.id) && me.goldImm && !me.goldUsed){
+    me.goldUsed=true;
+    st.nomineeIds=st.nomineeIds.filter(id=>id!==me.id);
+    let rep=eligible.find(x=>x.id!==me.id && !st.nomineeIds.includes(x.id));
+    if(rep)st.nomineeIds.push(rep.id);
+    st.evLog.unshift(`✨ <b>ZLATNI IMUNITET!</b> <b>${me.n}</b> je poništio svoju nominaciju!`);
+    addDiary(me,`Iskoristio Zlatni imunitet u ${D.w+1}. tjednu i spasio se od nominacija.`);
+  }
+
+  st.nomVotes=nomVotes; st.voterBreakdown=breakdown; st.step=2; sv();
+  let noms=st.nomineeIds.map(id=>D.cast.find(x=>x.id===id)).filter(Boolean);
+  let bdHtml=breakdown.length ? `
+    <details style="margin-top:10px;background:var(--box-bg);padding:8px;border-radius:6px;border:1px solid var(--border)">
+      <summary style="cursor:pointer;font-weight:bold">📋 Pogledaj tko je za koga glasao (Svaki stanar 2 glasa po 1 bod)</summary>
+      <table style="margin-top:6px"><tr><th>Stanar</th><th>Nominirao (po 1 glas)</th></tr>
+      ${breakdown.map(b=>`<tr class="${b.isMe?'mine':''}"><td>${b.voter}</td><td>${b.targets}</td></tr>`).join('')}
+      </table>
+    </details>` : '';
+
+  document.getElementById('res').innerHTML=`
+    <h3 style="margin-top:0">🗳️ Korak 2: Rezultati nominacija stanara</h3>
+    <p>Na klupi za nominacije završili su: <b>${noms.map(n=>`${n.n} (${nomVotes[n.id]||0} gl.)`).join(', ')}</b>.</p>
+    ${bdHtml}
+    <p style="margin-bottom:0;color:#8b5cf6;font-weight:bold">➡️ Sada odigraj izazov za Zlatni Veto (PoV) iznad!</p>
+  `;
+}
+
+function step3_Veto(isQuickSim=false){
+  let act=activeHouse();
+  let st=D.stepState;
+  let wk=D.cal[D.w];
+  let hoh=D.cast.find(x=>x.id===st.hohId);
+  let me=activePlayer();
+
+  let vetoPool=[...act].sort((a,b)=>(effStat(b,'ZAD')+effStat(b,'STR')*0.4+Math.random()*30)-(effStat(a,'ZAD')+effStat(a,'STR')*0.4+Math.random()*30));
+  let vetoWinner=vetoPool[0];
+  vetoWinner.sznVeto++; vetoWinner.car.veto++; vetoWinner.pop+=3;
+  st.vetoId=vetoWinner.id;
+
+  if(wk.t==='PANDORA'){
+    if(Math.random()<0.5)st.evLog.unshift(`📦 <b>PANDORINA KUTIJA!</b> Glasovi publike ovog tjedna donose duplu popularnost!`);
+    else{
+      let swapTarget=act.find(x=>x.id!==hoh.id && !st.nomineeIds.includes(x.id));
+      if(swapTarget && st.nomineeIds.length>0){
+        let removed=D.cast.find(x=>x.id===st.nomineeIds[0]);
+        st.nomineeIds[0]=swapTarget.id;
+        st.evLog.unshift(`📦 <b>PANDORINA KUTIJA!</b> Šokantna zamjena: <b>${removed.n}</b> je spašen, a na njegovo mjesto ulazi <b>${swapTarget.n}</b>!`);
+      }
+    }
+  }
+
+  if(!isQuickSim && me && vetoWinner.id===me.id && st.nomineeIds.length>1 && wk.t!=='ALLIN'){
+    st.step=25; sv();
+    document.getElementById('res').innerHTML=`<h3 style="margin-top:0">🔑 Korak 3: Pobjednik Zlatnog Veta je ${vetoWinner.n}!</h3><p>Osvojio si Zlatni Veto (+3 podrške publike)! Odaberi u okviru iznad hoćeš li nekoga skinuti s klupe za nominacije.</p>`;
+    return;
+  }
+
+  let vetoMsg=`🔑 <b>${vetoWinner.n}</b> osvojio je <b>Zlatni Veto (PoV)</b>! `;
+  if(wk.t!=='ALLIN' && st.nomineeIds.length>1){
+    let toSaveId=st.nomineeIds.find(id=>id===vetoWinner.id || (vetoWinner.allies||[]).includes(id));
+    if(toSaveId){
+      let savedC=D.cast.find(x=>x.id===toSaveId);
+      st.nomineeIds=st.nomineeIds.filter(id=>id!==toSaveId);
+      if(!isQuickSim && me && hoh.id===me.id){
+        st.vetoSavedId=toSaveId; st.step=26; sv();
+        document.getElementById('res').innerHTML=`<h3 style="margin-top:0">🔑 Korak 3: ${vetoWinner.n} je iskoristio Veto!</h3><p><b>${vetoWinner.n}</b> je spasio <b>${savedC.n}</b>. Kao Kapetan kuće (HoH), odaberi zamjenskog stanara u okviru iznad!</p>`;
+        return;
+      }
+      let rep=act.find(x=>x.id!==hoh.id && x.id!==vetoWinner.id && !st.nomineeIds.includes(x.id) && !(hoh.allies||[]).includes(x.id));
+      if(rep)st.nomineeIds.push(rep.id);
+      vetoMsg+=`Iskoristio je Veto da spasi <b>${savedC.n}</b>${rep?`, a HoH ${hoh.n} je kao zamjenu stavio <b>${rep.n}</b>`:''}!`;
+    }else vetoMsg+=`Odlučio je ne koristiti Veto i ostavio je nominacije nepromijenjene.`;
+  }else vetoMsg+=`Zbog posebnog pravila tjedna Veto se ne može koristiti za skidanje s klupe.`;
+
+  st.evLog.unshift(vetoMsg);
+  finalizeNomineesAndReadyForEviction();
+}
+
+function applyPlayerVeto(){
+  let st=D.stepState, act=activeHouse(), hoh=D.cast.find(x=>x.id===st.hohId), me=activePlayer();
+  let val=document.getElementById('vetoSaveSel').value;
+  let vetoMsg=`🔑 <b>${me.n}</b> osvojio je <b>Zlatni Veto (PoV)</b>! `;
+  if(val!=='none'){
+    let saveId=+val, savedC=D.cast.find(x=>x.id===saveId);
+    st.nomineeIds=st.nomineeIds.filter(id=>id!==saveId);
+    let rep=act.find(x=>x.id!==hoh.id && x.id!==me.id && !st.nomineeIds.includes(x.id) && !(hoh.allies||[]).includes(x.id));
+    if(rep)st.nomineeIds.push(rep.id);
+    vetoMsg+=`Iskoristio si Veto i spasio <b>${savedC.n}</b>${rep?`, a HoH ${hoh.n} je kao zamjenu postavio <b>${rep.n}</b>`:''}!`;
+  }else vetoMsg+=`Odlučio si zadržati Veto i ne mijenjati nominacije.`;
+  st.evLog.unshift(vetoMsg);
+  finalizeNomineesAndReadyForEviction();
+}
+
+function applyPlayerHohReplacement(){
+  let st=D.stepState, repId=+document.getElementById('hohRepSel').value;
+  let repC=D.cast.find(x=>x.id===repId), savedC=D.cast.find(x=>x.id===st.vetoSavedId), vetoW=D.cast.find(x=>x.id===st.vetoId);
+  if(repC)st.nomineeIds.push(repC.id);
+  st.evLog.unshift(`🔑 <b>${vetoW.n}</b> je spasio <b>${savedC?savedC.n:'nominiranog'}</b>, a ti si kao HoH na klupu postavio <b>${repC?repC.n:'zamjenu'}</b>!`);
+  finalizeNomineesAndReadyForEviction();
+}
+
+function finalizeNomineesAndReadyForEviction(){
+  let st=D.stepState;
+  st.nomineeIds.forEach(id=>{let c=D.cast.find(x=>x.id===id);if(c){c.sznNom++;c.car.nom++}});
+  st.step=3; sv();
+  let noms=st.nomineeIds.map(id=>D.cast.find(x=>x.id===id)).filter(Boolean);
+  document.getElementById('res').innerHTML=`
+    <h3 style="margin-top:0">🔑 Korak 3: Konačna lista nominiranih nakon Veta</h3>
+    <p>${st.evLog[0]}</p>
+    <p>Konačno nominirani za izbacivanje su: <b>${noms.map(x=>x.n).join(', ')}</b>.</p>
+    <p style="margin-bottom:0;color:#ef4444;font-weight:bold">➡️ Klikni crveni gumb iznad za otvaranje glasova publike i izbacivanje!</p>
+  `;
+}
+
+function step4_Eviction(){
+  let act=activeHouse();
+  if(act.length<=3){D.stepState=null;runFinale();return}
+
+  let wk=D.cal[D.w], st=D.stepState;
+  let noms=st.nomineeIds.map(id=>D.cast.find(x=>x.id===id)).filter(Boolean);
+
+  let voteRaw=noms.map(n=>{
+    let base=Math.max(10, n.pop + effStat(n,'KAR')*0.6 + effStat(n,'DRM')*0.45 + (Math.random()*32-16));
+    if(n.m && n.prodFav)base+=18;
+    return {c:n,val:Math.pow(base,2.4)};
+  });
+  let vSum=voteRaw.reduce((a,b)=>a+b.val,0)||1;
+  let voteRes=voteRaw.map(x=>({c:x.c,pct:+(x.val/vSum*100).toFixed(1)})).sort((a,b)=>b.pct-a.pct);
+  let pDiff=+(100 - voteRes.reduce((a,b)=>a+b.pct,0)).toFixed(1);
+  voteRes[0].pct=+(voteRes[0].pct+pDiff).toFixed(1);
+
+  voteRes.forEach(x=>{let pts=Math.round(x.pct*5);x.c.sznVotes+=pts;x.c.car.totVotes+=pts});
+
+  let maxAllowedEvict=Math.max(0, act.length - 3);
+  let desiredEvict=(wk.t==='FAKE') ? 0 : (wk.t==='DBL' ? 2 : 1);
+  let toEvict=Math.min(desiredEvict, maxAllowedEvict);
+
+  let evictedThisWeek=[];
+  if(wk.t==='FAKE'){
+    st.evLog.unshift(`🎭 <b>LAŽNE NOMINACIJE!</b> Publika je glasala, ali nitko ne ispada — nominirani odlaze u tajnu sobu!`);
+    voteRes.forEach(x=>{x.c.sznSurv++;x.c.car.surv++;x.c.pop+=5});
+  }else{
+    let candidatesOut=[...voteRes].reverse();
+    for(let item of candidatesOut){
+      if(evictedThisWeek.length>=toEvict)break;
+      let cand=item.c, remCount=activeHouse().length;
+      if(remCount<=3)break;
+      let hasProt=(cand.m && ((cand.prot==='top5' && remCount>5) || (cand.prot==='top3' && remCount>3)));
+      if(hasProt){
+        st.evLog.unshift(`🛡️ <b>PRODUKCIJSKA ZAŠTITA (${cand.prot.toUpperCase()})!</b> <b>${cand.n}</b> ostaje u kući!`);
+        cand.sznSurv++; cand.car.surv++; cand.pop+=6; continue;
+      }
+      cand.evicted=true; cand.inHouse=false; cand.evWeek=D.w+1; cand.evPct=item.pct;
+      evictedThisWeek.push(item);
+      if(item.pct > D.sznRec.closest.v)D.sznRec.closest={n:cand.n,v:item.pct};
+      if(item.pct < D.sznRec.lowest.v)D.sznRec.lowest={n:cand.n,v:item.pct};
+      addDiary(cand,`Izbačen u ${D.w+1}. tjednu Sezone ${D.s} (${item.pct}% glasova publike).`);
+    }
+    voteRes.forEach(item=>{
+      if(!evictedThisWeek.some(e=>e.c.id===item.c.id)){item.c.sznSurv++;item.c.car.surv++;item.c.pop+=6}
+    });
+  }
+
+  let wkRecord={w:D.w+1,hohId:st.hohId,vetoId:st.vetoId,nomIds:[...st.nomineeIds],evIds:evictedThisWeek.map(e=>e.c.id),evPcts:{}};
+  evictedThisWeek.forEach(e=>wkRecord.evPcts[e.c.id]=e.pct);
+  D.votingLog.push(wkRecord);
+
+  if(evictedThisWeek.length)addNews(`🚪 Izbačeni u ${D.w+1}. tjednu: ${evictedThisWeek.map(e=>`<b>${e.c.n}</b> (${e.pct}%)`).join(' i ')}!`,'var(--ev-bg)');
+  else if(wk.t==='FAKE')addNews(`🎭 Lažne nominacije u ${D.w+1}. tjednu — nitko nije napustio kuću!`,'#fef3c7');
+
+  D.w++; D.stepState=null;
+  if(activeHouse().length<=3){D.w=D.cal.length-1;if(D.cal[D.w])D.cal[D.w].t='FIN'}
+  syncAllTime(); sv();
+
+  document.getElementById('res').innerHTML=`
+    <h3 style="margin-top:0;color:#ef4444">📺 Rezultati glasanja publike — ${wkRecord.w}. Tjedan (${wk.l})</h3>
+    <table>
+      <tr><th>Nominirani stanar</th><th>Država</th><th>Glasovi stanara</th><th>Glasovi publike (%)</th><th>Ishod</th></tr>
+      ${voteRes.map(x=>{
+        let out=evictedThisWeek.some(e=>e.c.id===x.c.id);
+        return `<tr class="${out?'evicted':(x.c.m?'mine':'')}">
+          <td>${cLink(x.c)}</td><td>${fTxt(x.c.c)}</td><td>${st.nomVotes[x.c.id]||0} gl.</td>
+          <td><b style="font-size:15px">${x.pct}%</b></td>
+          <td>${out?'<b style="color:#ef4444">🚪 IZBAČEN</b>':(wk.t==='FAKE'?'<b style="color:#d97706">🎭 Tajna soba</b>':'<b style="color:#10b981">✅ Ostaje u kući</b>')}</td>
+        </tr>`;
+      }).join('')}
+    </table>
+    ${activeHouse().length<=3?`<p style="margin-bottom:0;color:#eab308;font-weight:bold">🏆 U kući su ostala finalna 3 stanara! Klikni gumb iznad za Veliko Finale!</p>`:''}
+  `;
+}
+
+function runFinale(){
+  if(D.sznFinished)return;
+  let finalists=activeHouse().slice(0,3);
+  let raw=finalists.map(c=>{
+    let score=c.pop + effStat(c,'KAR')*0.7 + effStat(c,'STR')*0.4 + effStat(c,'DRM')*0.4 + (Math.random()*28-14);
+    if(c.m&&c.prodFav)score+=20;
+    return {c,score:Math.pow(Math.max(15,score),2.3)};
+  });
+  let sum=raw.reduce((a,b)=>a+b.score,0)||1;
+  let resFin=raw.map(x=>({c:x.c,pct:+(x.score/sum*100).toFixed(1)})).sort((a,b)=>b.pct-a.pct);
+  let diff=+(100 - resFin.reduce((a,b)=>a+b.pct,0)).toFixed(1);
+  resFin[0].pct=+(resFin[0].pct+diff).toFixed(1);
+
+  resFin.forEach((x,idx)=>{
+    x.c.sznVotes+=Math.round(x.pct*10); x.c.car.totVotes+=Math.round(x.pct*10);
+    x.c.car.finals++; x.c.car.seasons++;
+    if(idx===0){x.c.car.wins++;x.c.car.log.push({s:D.s,rk:1,pct:x.pct});addDiary(x.c,`🏆 POBJEDNIK SEZONE ${D.s} (${x.pct}% glasova u finalu)!`)}
+    else{x.c.car.log.push({s:D.s,rk:idx+1,pct:x.pct});addDiary(x.c,`Osvojeno ${idx+1}. mjesto u finalu Sezone ${D.s} (${x.pct}%).`)}
+  });
+  D.cast.forEach(c=>{if(!resFin.some(f=>f.c.id===c.id))c.car.seasons++});
+
+  let topV=[...D.cast].sort((a,b)=>b.sznVotes-a.sznVotes)[0];
+  D.hist.unshift({
+    s:D.s,
+    w1:`${resFin[0].c.n} (${resFin[0].pct}%)`,
+    w2:`${resFin[1]?resFin[1].c.n+' ('+resFin[1].pct+'%)':'-'}`,
+    w3:`${resFin[2]?resFin[2].c.n+' ('+resFin[2].pct+'%)':'-'}`,
+    topVotes: topV?`${topV.n} (${topV.sznVotes} bod.)`:'-',
+    closest: D.sznRec.closest.v>0?`${D.sznRec.closest.n} (${D.sznRec.closest.v}%)`:'-',
+    lowest: D.sznRec.lowest.v<100?`${D.sznRec.lowest.n} (${D.sznRec.lowest.v}%)`:'-'
+  });
+
+  addNews(`🏆 <b>${resFin[0].c.n}</b> je POBJEDNIK Sezone ${D.s} s osvojenih <b>${resFin[0].pct}%</b> glasova publike!`,'#fef3c7');
+  D.w=D.cal.length; D.stepState=null; D.sznFinished=true;
+  syncAllTime(); sv(); drawHof();
+
+  document.getElementById('res').innerHTML=`
+    <h2 style="margin-top:0;color:#eab308">🏆 REZULTATI VELIKOG FINALA — SEZONA ${D.s}</h2>
+    <p>Publika je odlučila! Pobjednik sezone je <b>${resFin[0].c.n}</b>!</p>
+    <table>
+      <tr><th>Mjesto</th><th>Finalist</th><th>Država</th><th>Zanimanje</th><th>Glasovi publike</th></tr>
+      ${resFin.map((x,i)=>`
+        <tr class="${x.c.m?'mine':('p'+(i+1))}">
+          <td><b>${i===0?'🥇 1. POBJEDNIK':(i===1?'🥈 2. mjesto':'🥉 3. mjesto')}</b></td>
+          <td>${cLink(x.c)}</td><td>${fTxt(x.c.c)}</td><td>${x.c.job}</td>
+          <td><b style="font-size:16px">${x.pct}%</b></td>
+        </tr>
+      `).join('')}
+    </table>
+  `;
+}
+
+function quickSimRestOfSeason(){
+  let guard=0;
+  while(!D.sznFinished && activeHouse().length>3 && guard<30){
+    if(!D.stepState)step1_HoH();
+    if(D.stepState && D.stepState.step===1)step2_Nominations([]);
+    if(D.stepState && (D.stepState.step===2 || D.stepState.step===25 || D.stepState.step===26))step3_Veto(true);
+    if(D.stepState && D.stepState.step===3)step4_Eviction();
+    guard++;
+  }
+  if(!D.sznFinished && activeHouse().length<=3)runFinale();
+}
+
+function openVotingChart(){
+  let wks=D.votingLog;
+  if(!wks.length){
+    document.getElementById('modBody').innerHTML=`<h3>📊 Tablica glasanja sezone</h3><p>Odigrajte barem jedan tjedan da bi se prikazala BrantSteele tablica sezone.</p>`;
+    document.getElementById('skMod').classList.add('open'); return;
+  }
+  let ordered=[...D.cast].sort((a,b)=>(a.evicted!==b.evicted)?(a.evicted?1:-1):((b.evWeek||99)-(a.evWeek||99)));
+  document.getElementById('modBody').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 style="margin:0">📊 BrantSteele Tablica Sezone ${D.s}</h3>
+      <button class="btn" onclick="document.getElementById('skMod').classList.remove('open')">Zatvori</button>
+    </div>
+    <div style="overflow-x:auto"><table style="font-size:12px">
+      <tr><th>Stanar</th>${wks.map(w=>`<th class="bs-cell">Tj ${w.w}</th>`).join('')}</tr>
+      ${ordered.map(c=>`
+        <tr class="${c.m?'mine':''}"><td><b>${c.n}</b></td>
+          ${wks.map(w=>{
+            if(c.evicted && c.evWeek < w.w)return `<td class="bs-cell" style="background:var(--box-bg);color:var(--muted)">—</td>`;
+            if(w.evIds.includes(c.id))return `<td class="bs-cell bs-ev">OUT (${w.evPcts[c.id]}%)</td>`;
+            let tags=[];
+            if(w.hohId===c.id)tags.push('HoH');
+            if(w.vetoId===c.id)tags.push('Veto');
+            if(w.nomIds.includes(c.id))tags.push('NOM');
+            let cls=tags.includes('NOM')?'bs-nom':(tags.includes('HoH')?'bs-hoh':(tags.includes('Veto')?'bs-veto':''));
+            return `<td class="bs-cell ${cls}">${tags.length?tags.join(' + '):'Siguran'}</td>`;
+          }).join('')}
+        </tr>
+      `).join('')}
+    </table></div>
+  `;
+  document.getElementById('skMod').classList.add('open');
+}
+
+function setListMode(m){
+  listMode=m;
+  document.getElementById('btnHouse').className=m==='house'?'btn':'btn bd';
+  document.getElementById('btnAllCast').className=m==='all'?'btn':'btn bd';
+  drawSt();
+}
+function makeAlly(targetId){
+  let me=activePlayer(), t=D.cast.find(x=>x.id==targetId);
+  if(!me||!t||me.evicted||t.evicted)return;
+  if(me.allies.length>=2){alert('Možeš imati najviše 2 aktivna saveznika istovremeno!');return}
+  if(!me.allies.includes(t.id))me.allies.push(t.id);
+  if(!t.allies.includes(me.id))t.allies.push(me.id);
+  addNews(`🤝 <b>${me.n}</b> i <b>${t.n}</b> sklopili su tajni savez!`,'var(--mine-bg)');
+  sv();drawAllies();drawSt();
+}
+function breakAlly(targetId){
+  let me=activePlayer(), t=D.cast.find(x=>x.id==targetId);
+  if(!me)return;
+  me.allies=me.allies.filter(id=>id!=targetId);
+  if(t)t.allies=t.allies.filter(id=>id!=me.id);
+  if(t)addNews(`💔 Kraj saveza! <b>${me.n}</b> je prekinuo savez s <b>${t.n}</b>.`,'#fef3c7');
+  sv();drawAllies();drawSt();
+}
+function drawAllies(){
+  let card=document.getElementById('allyCard'); if(!card)return;
+  let me=activePlayer();
+  if(!me || me.evicted){card.innerHTML=`<p style="margin:0;color:var(--muted)">Tvoj igrač trenutno nije aktivan u kući za upravljanje savezima.</p>`;return}
+  let curAllies=me.allies.map(id=>D.cast.find(x=>x.id==id)).filter(x=>x&&!x.evicted);
+  let others=activeHouse().filter(x=>x.id!==me.id && !me.allies.includes(x.id));
+  card.innerHTML=`
+    <h3 style="margin-top:0">🤝 Savezi u kući (${me.n})</h3>
+    <p style="font-size:13px;color:var(--muted);margin-top:0">Članovi saveza <b>nikada ne nominiraju jedni druge</b> (max 2 saveznika).</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      ${curAllies.length ? curAllies.map(a=>`<div style="background:var(--box-bg);border:1px solid #22c55e;padding:8px 12px;border-radius:6px;display:flex;align-items:center;gap:10px"><span>🤝 <b>${a.n}</b> (${a.c})</span><button class="btn br" style="padding:4px 8px;font-size:12px" onclick="breakAlly(${a.id})">Raskini</button></div>`).join('') : '<span style="color:var(--muted)">Trenutno nemaš aktivnih saveznika.</span>'}
+    </div>
+    ${curAllies.length<2 && others.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="allySel" style="max-width:280px">${others.map(o=>`<option value="${o.id}">${o.n} (${o.c} • STR ${o.STR} | DRU ${o.DRU})</option>`).join('')}</select><button class="btn bg" onclick="makeAlly(document.getElementById('allySel').value)">+ Sklopi savez</button></div>` : ''}
+  `;
+}
+
+function sVal(c,col){
+  if(col==='pop')return c.pop;if(col==='hoh')return c.sznHoh;if(col==='veto')return c.sznVeto||0;
+  if(col==='nom')return c.sznNom;if(col==='surv')return c.sznSurv;return c.sznDrm;
+}
+function sortSt(col){if(sCol===col)sDir*=-1;else{sCol=col;sDir=-1}drawSt()}
+function drawSt(){
+  let shares=calcPopShares(), shareMap={};
+  shares.forEach(x=>shareMap[x.c.id]=x.pct);
+  let list=listMode==='house' ? activeHouse() : [...D.cast];
+  list.sort((a,b)=>(a.evicted!==b.evicted)?(a.evicted?1:-1):((sVal(a,sCol)-sVal(b,sCol))*sDir));
+  let me=activePlayer();
+  document.getElementById('stb').innerHTML=list.map((c,i)=>{
+    let isAlly=me && (me.allies||[]).includes(c.id);
+    let stBadge=c.evicted ? `<span class="badge b-nom">Izbačen (${c.evWeek}. tj • ${c.evPct}%)</span>` : `<span class="badge" style="background:#dcfce7;color:#166534">U kući</span> ${isAlly?'<span class="badge b-ally">🤝 Savez</span>':''}`;
+    return `<tr class="${c.evicted?'evicted':(c.m?'mine':(i<3?'p'+(i+1):''))}">
+      <td>${c.evicted?'-':(i+1)}</td><td>${cLink(c)}</td><td>${fTxt(c.c)}</td><td>${stBadge}</td>
+      <td>${c.evicted?'-':`<b>${shareMap[c.id]||0}%</b>`}</td>
+      <td>${c.sznHoh}</td><td>${c.sznVeto||0}</td><td>${c.sznNom}</td><td>${c.sznSurv}</td><td>${c.sznDrm}</td>
+    </tr>`;
+  }).join('');
+}
+
+function setProt(id,val){let c=D.cast.find(x=>x.id==id)||D.allTime.find(x=>x.id==id);if(!c)return;c.prot=val;syncAllTime();sv();drawProf()}
+function togGold(id){let c=D.cast.find(x=>x.id==id)||D.allTime.find(x=>x.id==id);if(!c)return;c.goldImm=!c.goldImm;if(c.goldImm)c.goldUsed=false;syncAllTime();sv();drawProf()}
+function togProdFav(id){let c=D.cast.find(x=>x.id==id)||D.allTime.find(x=>x.id==id);if(!c)return;c.prodFav=!c.prodFav;syncAllTime();sv();drawProf()}
+function signSpon(id,key){
+  let c=D.cast.find(x=>x.id==id)||D.allTime.find(x=>x.id==id);if(!c)return;
+  c.spon=key; addDiary(c,`Potpisan ugovor za angažman: ${SPONSORS[key].name}!`); syncAllTime();sv();drawProf();
+}
+
+function profileHTML(c,canEditPowers,titlePrefix=""){
+  let car=c.car||{wins:0,finals:0,seasons:0,hoh:0,veto:0,nom:0,surv:0,drm:0,totVotes:0,log:[],diary:[]};
+  let canSpon=(car.wins>0 || car.finals>0 || activeHouse().length<=5);
+  let inCurHouse=D.cast.some(x=>x.id===c.id && !x.evicted);
+  let statusTag=c.id===D.primaryId
+    ? (inCurHouse?'<span class="badge" style="background:#dcfce7;color:#166534">⭐ Glavni lik • U kući</span>':'<span class="badge b-hoh">⭐ Glavni lik • Pauzira sezonu</span>')
+    : (c.m?'<span class="badge b-veto">🎮 Aktivni igrač ove sezone</span>':'');
+
+  let protBox=canEditPowers ? `
+    <div class="spon-card">
+      <b>🛡️ Producentske povlastice & Zaštita:</b>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
+        <select onchange="setProt(${c.id},this.value)" style="max-width:260px">
+          <option value="none" ${c.prot==='none'?'selected':''}>❌ Bez zaštite (Čista igra)</option>
+          <option value="top5" ${c.prot==='top5'?'selected':''}>🛡️ Zaštita do Top 5</option>
+          <option value="top3" ${c.prot==='top3'?'selected':''}>👑 Zaštita do Top 3</option>
+        </select>
+        <label class="disc-lbl"><input type="checkbox" ${c.goldImm?'checked':''} onchange="togGold(${c.id})"> ✨ Zlatni imunitet ${c.goldUsed?'[ISKORIŠTENO]':''}</label>
+        <label class="disc-lbl"><input type="checkbox" ${c.prodFav?'checked':''} onchange="togProdFav(${c.id})"> 📈 Miljenik produkcije (+15%)</label>
+      </div>
+    </div>` : '';
+
+  let sponBox='';
+  if(canEditPowers){
+    if(c.spon && SPONSORS[c.spon])sponBox=`<div class="spon-card">💼 <b>Angažman:</b> ${SPONSORS[c.spon].name} (<span style="color:#10b981">${SPONSORS[c.spon].desc}</span>)</div>`;
+    else if(canSpon)sponBox=`<div class="spon-card"><b>💼 Otključani angažmani:</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">`+Object.entries(SPONSORS).map(([k,v])=>`<button class="btn bt" style="padding:7px 10px;font-size:12px" onclick="signSpon(${c.id},'${k}')">${v.name}</button>`).join('')+`</div></div>`;
+  }
+
+  let logHtml=(car.log||[]).length ? `<h4>🏆 Plasmani u finalima:</h4><table class="vit-tbl"><tr><th>Sezona</th><th>Plasman</th><th>Postotak</th></tr>`+car.log.map(x=>`<tr><td>Sezona ${x.s}</td><td><b>${x.rk===1?'🥇 Pobjednik':x.rk+'. mjesto'}</b></td><td><b>${x.pct}%</b></td></tr>`).join('')+`</table>` : '';
+  let diaryHtml=(car.diary||[]).length ? `<h4>📜 Dnevnik karijere:</h4><table class="vit-tbl"><tr><th>Sezona / Tjedan</th><th>Događaj</th></tr>`+car.diary.map(x=>`<tr><td>Sez ${x.s} • Tj ${x.w}</td><td>${x.txt}</td></tr>`).join('')+`</table>` : '';
+
+  return `
+    ${titlePrefix?`<div style="font-size:12px;font-weight:bold;color:var(--muted);margin-bottom:4px">${titlePrefix}</div>`:''}
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="margin:0;color:#38bdf8">${c.n} (${fTxt(c.c)}) • ${c.a} god. ${statusTag}</h2>
+        <small>Zanimanje: <b>${c.job}</b> | KAR <b>${effStat(c,'KAR')}</b> • STR <b>${effStat(c,'STR')}</b> • DRM <b>${effStat(c,'DRM')}</b> • DRU <b>${effStat(c,'DRU')}</b> • ZAD <b>${effStat(c,'ZAD')}</b></small>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn bp" onclick="openWiki(${c.id})">📖 Wikipedia</button>
+        ${!canEditPowers?`<button class="btn" onclick="document.getElementById('skMod').classList.remove('open')">Zatvori</button>`:''}
+      </div>
+    </div>
+    ${protBox}${sponBox}
+    <div class="rec-grid" style="margin-top:14px">
+      <div class="rec-box"><small>Titule</small><strong>🏆 ${car.wins}</strong><span>Sezona</span></div>
+      <div class="rec-box"><small>Finala (Top 3)</small><strong>🥇 ${car.finals}</strong><span>puta</span></div>
+      <div class="rec-box"><small>Sezone</small><strong>📺 ${car.seasons}</strong><span>odigrano</span></div>
+      <div class="rec-box"><small>HoH</small><strong>👑 ${car.hoh}</strong><span>pobjeda</span></div>
+      <div class="rec-box"><small>Zlatni Veto</small><strong>🔑 ${car.veto||0}</strong><span>pobjeda</span></div>
+      <div class="rec-box"><small>Prež. nominacije</small><strong>🛡️ ${car.surv} / ${car.nom}</strong><span>spašen</span></div>
+    </div>
+    ${logHtml}${diaryHtml}
+  `;
+}
+
+function drawProf(){
+  syncAllTime();
+  let prim=primaryCand(), actP=activePlayer();
+  document.getElementById('myPrimaryCard').innerHTML=prim ? profileHTML(prim,true,"⭐ MOJ GLAVNI KANDIDAT (Trajna karijera kroz sve sezone)") : `<p>Nema odabranog glavnog kandidata.</p>`;
+  let secCard=document.getElementById('myActiveSeasonCard');
+  if(actP && prim && actP.id!==prim.id){secCard.style.display='block';secCard.innerHTML=profileHTML(actP,true,`🎮 IGRAČ KOJEG VODIŠ U SEZONI ${D.s}`)}
+  else secCard.style.display='none';
+
+  let others=[...D.allTime].filter(x=>x.id!==D.primaryId && (x.car.seasons>0 || x.car.wins>0)).sort((a,b)=>(b.car.wins-a.car.wins)||(b.car.finals-a.car.finals)||(b.car.seasons-a.car.seasons)).slice(0,15);
+  document.getElementById('myLegends').innerHTML=others.length ? `<h3 style="margin-top:0">🌟 Bivši i aktualni rivali</h3><table><thead><tr><th>Kandidat</th><th>Država</th><th>Zanimanje</th><th>Titule</th><th>Finala</th><th>Sezone</th><th>Wiki</th></tr></thead><tbody>${others.map(o=>`<tr><td>${cLink(o)}</td><td>${fTxt(o.c)}</td><td>${o.job}</td><td><b>${o.car.wins}</b></td><td>${o.car.finals}</td><td>${o.car.seasons}</td><td><button class="btn bp" onclick="openWiki(${o.id})">📖 Wiki</button></td></tr>`).join('')}</tbody></table>` : `<p style="color:var(--muted);margin:0">Ovdje će se pojaviti profili ostalih kandidata nakon odigranih sezona.</p>`;
+}
+
+function openProfile(id){
+  let c=D.cast.find(x=>x.id==id) || D.allTime.find(x=>x.id==id); if(!c)return;
+  document.getElementById('modBody').innerHTML=profileHTML(c,false);
+  document.getElementById('skMod').classList.add('open');
+}
+
+function openWiki(id){
+  let c=D.cast.find(x=>x.id==id) || D.allTime.find(x=>x.id==id); if(!c)return;
+  let car=c.car||{wins:0,finals:0,seasons:0,hoh:0,veto:0,nom:0,surv:0,drm:0,totVotes:0,log:[],diary:[]};
+  let natName=NAT_FULL[c.c]||c.c;
+  document.getElementById('modBody').innerHTML=`
+    <div class="wiki-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="font-family:sans-serif;font-size:12px;color:var(--muted)">🌐 Wikipedija, slobodna reality enciklopedija</span>
+        <button class="btn" onclick="openProfile(${c.id})">← Natrag na profil</button>
+      </div>
+      <h1>${c.n}</h1>
+      <div class="wiki-sub">Izvor: Veliki Brat & Elita Reality Pro Enciklopedija</div>
+      <div class="wiki-info">
+        <div class="wiki-info-hd">${c.n}</div>
+        <table>
+          <tr><td><b>Država</b></td><td>${fTxt(c.c)} (${natName})</td></tr>
+          <tr><td><b>Dob</b></td><td>${c.a} god.</td></tr>
+          <tr><td><b>Zanimanje</b></td><td>${c.job}</td></tr>
+          <tr><td><b>Sezone</b></td><td>${car.seasons}</td></tr>
+          <tr><td><b>Titule</b></td><td>🏆 <b>${car.wins}</b></td></tr>
+          <tr><td><b>Finala</b></td><td>🥇 <b>${car.finals}</b></td></tr>
+        </table>
+      </div>
+      <p><b>${c.n}</b> (${natName}, po zanimanju ${c.job.toLowerCase()}) poznati je sudionik reality formata <i>Veliki Brat</i> i <i>Zadruga / Elita</i>. Zabilježio je <b>${car.seasons}</b> sezona, <b>${car.finals}</b> finala i <b>${car.wins}</b> pobjeda.</p>
+      ${(car.diary||[]).length ? `<h2>Kronologija ključnih trenutaka</h2><ul>`+car.diary.map(d=>`<li><b>Sezona ${d.s}, ${d.w}. tjedan:</b> ${d.txt}</li>`).join('')+`</ul>` : ''}
+    </div>
+  `;
+  document.getElementById('skMod').classList.add('open');
+}
+
+function hVal(c,col){
+  let car=c.car||{};
+  if(col==='wins')return car.wins||0;if(col==='finals')return car.finals||0;if(col==='seasons')return car.seasons||0;
+  if(col==='hoh')return car.hoh||0;if(col==='veto')return car.veto||0;if(col==='surv')return car.surv||0;return car.drm||0;
+}
+function sortHof(col){if(hCol===col)hDir*=-1;else{hCol=col;hDir=-1}drawHof()}
+function recCard(lbl,col,unit){
+  let b=[...D.allTime].sort((x,y)=>hVal(y,col)-hVal(x,col))[0], v=b?hVal(b,col):0;
+  return `<div class="rec-box"><small>${lbl}</small><strong>${v>0?cLink(b):'-'}</strong><span>${v>0?v+' '+unit:'0'}</span></div>`;
+}
+function drawHof(){
+  syncAllTime();
+  document.getElementById('hofCards').innerHTML=
+    recCard('🏆 Najviše titula','wins','pobjeda')+recCard('🥇 Najviše finala','finals','finala')+
+    recCard('📺 Najviše sezona','seasons','sezona')+recCard('👑 Kralj izazova (HoH)','hoh','HoH')+
+    recCard('🔑 Kralj Veta','veto','Veta')+recCard('🛡️ Kralj nominacija','surv','preživljenih')+recCard('🔥 Kralj drame','drm','drama');
+
+  let list=[...D.allTime].filter(c=>hVal(c,'seasons')>0 || hVal(c,'hoh')>0 || hVal(c,'drm')>0).sort((x,y)=>(hVal(x,hCol)-hVal(y,hCol))*hDir);
+  document.getElementById('hofAll').innerHTML=list.length ? list.map((c,i)=>`
+    <tr class="${c.id===D.primaryId?'mine':''}">
+      <td>${i+1}.</td><td><b>${cLink(c)}</b></td><td>${fTxt(c.c)}</td><td><b>${hVal(c,'wins')}</b></td>
+      <td>${hVal(c,'finals')}</td><td>${hVal(c,'seasons')}</td><td>${hVal(c,'hoh')}</td><td>${hVal(c,'veto')}</td><td>${hVal(c,'surv')}</td><td>${hVal(c,'drm')}</td>
+    </tr>
+  `).join('') : `<tr><td colspan="10">Odigrajte prvi tjedan ili sezonu za upis u Hall of Fame.</td></tr>`;
+
+  document.getElementById('hofSzn').innerHTML=D.hist.length ? D.hist.map(h=>`
+    <tr><td><b>Sezona ${h.s} (${2025+h.s})</b></td><td>🏆 <b>${h.w1}</b></td><td>${h.w2}</td><td>${h.w3}</td><td>${h.topVotes}</td><td>${h.closest}</td><td>${h.lowest}</td></tr>
+  `).join('') : `<tr><td colspan="7">Završite prvu sezonu kako bi se prikazali rekordi sezone.</td></tr>`;
+}
+
+function openNewSznModal(){
+  syncAllTime();
+  let prim=primaryCand(), prevAct=activePlayer();
+  let otherPool=[...D.allTime].filter(x=>x.id!==D.primaryId).sort((a,b)=>(b.car.wins-a.car.wins)||(b.car.finals-a.car.finals)||(b.car.seasons-a.car.seasons)).slice(0,30);
+
+  document.getElementById('modBody').innerHTML=`
+    <h2 style="margin-top:0">🎬 Priprema za Sezonu ${D.s+1} (${2026+D.s})</h2>
+    <p>Tvoj glavni kandidat <b>${prim?prim.n:'Moj lik'}</b> ostaje trajno spremljen. Odaberi koga vodiš i kakvu postavu želiš u novoj sezoni:</p>
+    <div class="spon-card" style="margin-bottom:12px">
+      <b>🏠 Postava ostalih stanara za Sezonu ${D.s+1}:</b>
+      <select id="nextHouseCastMode" style="margin-top:6px">
+        <option value="elita" selected>🌟 Zvijezde Zadruge / Elite (Random 19 iz baze od 70 imena)</option>
+        <option value="random">🎲 Potpuno izmišljena random imena</option>
+        <option value="mix">🔀 Kombinacija (Zvijezde Elite + izmišljena imena)</option>
+      </select>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn bg" style="justify-content:flex-start;padding:12px" onclick="startNextSeason('primary')">⭐ Igraj sa svojim GLAVNIM kandidatom (${prim?prim.n:'Moj lik'}) u Sezoni ${D.s+1}!</button>
+      ${(prevAct && prim && prevAct.id!==prim.id) ? `<button class="btn bp" style="justify-content:flex-start;padding:12px" onclick="startNextSeason('keep_prev')">🎮 Nastavi s igračem iz prošle sezone (${prevAct.n}) — ${prim.n} pauzira</button>` : ''}
+      <button class="btn bt" style="justify-content:flex-start;padding:12px" onclick="startNextSeason('new_random')">🎲 ${prim?prim.n:'Moj glavni lik'} pauzira — igram s novim random generiranim imenom!</button>
+      <div style="background:var(--box-bg);border:1px solid var(--border);padding:10px;border-radius:6px">
+        <b>🌟 Ili odaberi zvijezdu Zadruge / Elite kao svog igrača za Sezonu ${D.s+1}:</b>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <select id="pickElitaForSzn" style="max-width:340px">${ELITA_POOL.map(e=>`<option value="${e.eid}">${e.n} (${e.c} • KAR ${e.KAR} | DRM ${e.DRM})</option>`).join('')}</select>
+          <button class="btn by" onclick="startNextSeason('pick_elita')">Igraj s ovom zvijezdom</button>
+        </div>
+      </div>
+      ${otherPool.length ? `<div style="background:var(--box-bg);border:1px solid var(--border);padding:10px;border-radius:6px">
+        <b>🔄 Ili preuzmi bilo kojeg bivšeg sudionika iz Hall of Fame baze:</b>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <select id="pickPrevCand" style="max-width:340px">${otherPool.map(o=>`<option value="${o.id}">${o.n} (${o.c} • Titule: ${o.car.wins} • Finala: ${o.car.finals} • Sezone: ${o.car.seasons})</option>`).join('')}</select>
+          <button class="btn bd" onclick="startNextSeason('pick_prev')">Igraj s njim/njom</button>
+        </div>
+      </div>` : ''}
+    </div>
+  `;
+  document.getElementById('skMod').classList.add('open');
+}
+
+function startNextSeason(mode){
+  syncAllTime();
+  let prim=primaryCand(), prevAct=activePlayer();
+  let houseMode=document.getElementById('nextHouseCastMode')?.value || 'elita';
+
+  D.s++; D.w=0; D.sznFinished=false; D.stepState=null; D.votingLog=[]; D.cal=buildDefaultCal();
+  D.sznRec={topVotes:{n:'-',v:0},closest:{n:'-',v:0},lowest:{n:'-',v:100}};
+
+  let newCast=[], hero=null;
+  if(mode==='primary' && prim)hero=resetPlayerForSeason(prim,true);
+  else if(mode==='keep_prev' && prevAct)hero=resetPlayerForSeason(prevAct,true);
+  else if(mode==='pick_elita'){
+    let eid=+document.getElementById('pickElitaForSzn')?.value;
+    let tpl=ELITA_POOL.find(x=>x.eid===eid) || ELITA_POOL[0];
+    let existing=D.allTime.find(a=>a.n===tpl.n);
+    hero=existing ? resetPlayerForSeason(existing,true) : makeCandFromTemplate(tpl,1);
+    hero.isPrimary=0;
+  }else if(mode==='pick_prev'){
+    let pid=document.getElementById('pickPrevCand')?.value;
+    let found=D.allTime.find(x=>x.id==pid);
+    hero=found ? resetPlayerForSeason(found,true) : genRandomCand(0,1);
+    hero.isPrimary=0;
+  }else{hero=genRandomCand(0,1);hero.isPrimary=0}
+
+  newCast.push(hero);
+  let usedNames=new Set([hero.n]);
+  if(prim && mode!=='primary')usedNames.add(prim.n);
+
+  if(houseMode==='elita'){
+    pickRandomElita(19, usedNames, D.allTime).forEach(s=>{s.isPrimary=0;newCast.push(s)});
+  }else if(houseMode==='mix'){
+    pickRandomElita(10, usedNames, D.allTime).forEach(s=>{s.isPrimary=0;newCast.push(s);usedNames.add(s.n)});
+    while(newCast.length<20){let c=genRandomCand(newCast.length,0);c.isPrimary=0;if(!usedNames.has(c.n)){newCast.push(c);usedNames.add(c.n)}}
+  }else{
+    while(newCast.length<20){let c=genRandomCand(newCast.length,0);c.isPrimary=0;if(!usedNames.has(c.n)){newCast.push(c);usedNames.add(c.n)}}
+  }
+
+  D.cast=newCast;
+  addNews(`🎬 Počela je <b>Sezona ${D.s}</b>! U kuću je ušlo 20 stanara predvođenih tvojim igračem: <b>${hero.n}</b>!`,'var(--mine-bg)');
+  syncAllTime(); sv(); drawSt(); drawAllies(); drawProf(); drawHof(); drawEd();
+  document.getElementById('skMod').classList.remove('open');
+  document.getElementById('res').innerHTML=`<p style="margin:0">🎬 <b>Sezona ${D.s}</b> je spremna! Odaberi taktiku i započni 1. tjedan.</p>`;
+}
+
+function setArch(v){
+  let map={all:[68,68,68,68,68],fav:[84,62,64,74,60],strat:[62,84,70,66,62],drama:[66,64,86,54,60],comp:[60,62,58,68,84]};
+  let a=map[v]||map.all;
+  ['skar','sstr','sdrm','sdru','szad'].forEach((id,i)=>document.getElementById(id).value=a[i]);
+}
+function rndIdentity(){
+  let isF=Math.random()<0.5;
+  let fn=isF?FN_F[Math.floor(Math.random()*FN_F.length)]:FN_M[Math.floor(Math.random()*FN_M.length)];
+  let ln=LN_ALL[Math.floor(Math.random()*LN_ALL.length)];
+  document.getElementById('sn').value=fn+' '+ln;
+  document.getElementById('sc').value=NAT_LIST[Math.floor(Math.random()*NAT_LIST.length)];
+  document.getElementById('sjob').value=JOBS[Math.floor(Math.random()*JOBS.length)];
+}
+function saveCand(){
+  let id=document.getElementById('eid').value, n=document.getElementById('sn').value.trim();
+  if(!n)return;
+  let obj={
+    n, c:document.getElementById('sc').value||'CRO', a:+document.getElementById('sage').value||25,
+    job:document.getElementById('sjob').value.trim()||'Influencer',
+    KAR:+document.getElementById('skar').value||68, STR:+document.getElementById('sstr').value||68,
+    DRM:+document.getElementById('sdrm').value||68, DRU:+document.getElementById('sdru').value||68, ZAD:+document.getElementById('szad').value||68
+  };
+  if(id){let c=D.cast.find(x=>x.id==id) || D.allTime.find(x=>x.id==id);if(c)Object.assign(c,obj)}
+  else{
+    D.cast.forEach(x=>{x.m=0;x.isPrimary=0}); D.allTime.forEach(x=>{x.isPrimary=0});
+    let nc=genRandomCand(0,1); Object.assign(nc,obj); nc.isPrimary=1; D.primaryId=nc.id; D.cast[0]=nc;
+  }
+  syncAllTime();sv();clr();drawEd();drawProf();
+}
+function edCand(id){
+  let c=D.cast.find(x=>x.id==id);if(!c)return;
+  document.getElementById('ft').innerText='Uredi kandidata: '+c.n;
+  document.getElementById('eid').value=c.id; document.getElementById('sn').value=c.n; document.getElementById('sc').value=c.c;
+  document.getElementById('sage').value=c.a; document.getElementById('sjob').value=c.job;
+  document.getElementById('skar').value=c.KAR; document.getElementById('sstr').value=c.STR;
+  document.getElementById('sdrm').value=c.DRM; document.getElementById('sdru').value=c.DRU; document.getElementById('szad').value=c.ZAD;
+  window.scrollTo(0,0);
+}
+function clr(){
+  document.getElementById('ft').innerText='Postavi ili uredi svog Glavnog Kandidata (svijetli plavo ⭐)';
+  document.getElementById('eid').value=''; document.getElementById('sn').value=''; document.getElementById('sarch').value='all'; setArch('all');
+}
+function fillHouseElita(){
+  if(D.w>0 && !confirm('Sezona je već počela. Želiš li zamijeniti AI stanare s 19 nasumičnih zvijezda Zadruge / Elite?'))return;
+  let me=activePlayer(), used=new Set(me?[me.n]:[]);
+  let stars=pickRandomElita(me?19:20, used, D.allTime);
+  stars.forEach(s=>s.isPrimary=0);
+  D.cast=me?[me,...stars]:stars;
+  syncAllTime();sv();drawEd();drawSt();
+}
+function playAsElitaStar(){
+  if(D.w>0 && !confirm('Sezona je već počela. Želiš li preuzeti ovu zvijezdu Elite kao svog igrača u sezoni?'))return;
+  let eid=+document.getElementById('elitaStarSel').value;
+  let tpl=ELITA_POOL.find(x=>x.eid===eid); if(!tpl)return;
+  let existing=D.allTime.find(a=>a.n===tpl.n);
+  let star=existing ? resetPlayerForSeason(existing,true) : makeCandFromTemplate(tpl,1);
+  star.isPrimary=(star.id===D.primaryId)?1:0;
+  let idxInCast=D.cast.findIndex(x=>x.n===star.n);
+  D.cast.forEach(x=>x.m=0);
+  if(idxInCast>=0)D.cast[idxInCast]=star; else D.cast[0]=star;
+  syncAllTime();sv();drawEd();drawSt();drawProf();
+}
+function rerollHousePool(){
+  if(D.w>0 && !confirm('Sezona je već počela. Želiš li zamijeniti AI stanare novim izmišljenim random kandidatima?'))return;
+  let me=activePlayer(), newArr=me?[me]:[];
+  while(newArr.length<20){let c=genRandomCand(newArr.length,0);c.isPrimary=0;if(!newArr.some(x=>x.n===c.n))newArr.push(c)}
+  D.cast=newArr; syncAllTime();sv();drawEd();drawSt();
+}
+function drawEd(){
+  let sel=document.getElementById('elitaStarSel');
+  if(sel && !sel.options.length)sel.innerHTML=ELITA_POOL.map(e=>`<option value="${e.eid}">${e.n} (${e.c} • ${e.job})</option>`).join('');
+  document.getElementById('elb').innerHTML=D.cast.map(c=>`
+    <tr class="${c.m?'mine':(c.evicted?'evicted':'')}">
+      <td><b>${cLink(c)}</b></td><td>${fTxt(c.c)}</td><td>${c.a}</td><td><small>${c.job}</small></td>
+      <td>${c.KAR}</td><td>${c.STR}</td><td>${c.DRM}</td><td>${c.DRU}</td><td>${c.ZAD}</td>
+      <td><button class="btn" onclick="edCand(${c.id})">Uredi</button></td>
+    </tr>
+  `).join('');
+}
+
+function drawCal(){
+  document.getElementById('clb').innerHTML=D.cal.map((c,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><input value="${c.l}" onchange="D.cal[${i}].l=this.value;sv()"></td>
+      <td><select onchange="D.cal[${i}].t=this.value;sv()">${Object.entries(WEEK_TYPES).map(([k,v])=>`<option value="${k}" ${c.t===k?'selected':''}>${v}</option>`).join('')}</select></td>
+      <td>${i<D.w?'Odigrano':'Čeka'}</td>
+      <td><button class="btn br" onclick="D.cal.splice(${i},1);if(D.w>${i})D.w--;sv();drawCal()">X</button></td>
+    </tr>
+  `).join('');
+}
+function addCal(){
+  let l=document.getElementById('nl').value.trim(), t=document.getElementById('nd').value;
+  if(!l)return;
+  D.cal.splice(Math.max(0,D.cal.length-1),0,{l,t});
+  document.getElementById('nl').value=''; sv();drawCal();
+}
+function rerollCal(){
+  if(D.w>0 && !confirm('Resetirati trenutni napredak tjedana i generirati novi random raspored?'))return;
+  D.w=0; D.stepState=null;
+  D.cal=buildRandomCal(Math.max(1, activeHouse().length-3));
+  sv();drawCal();
+}
+function resetDefaultCal(){
+  if(D.w>0 && !confirm('Vratiti zadani raspored tjedana?'))return;
+  D.w=0; D.stepState=null; D.cal=buildDefaultCal(); sv();drawCal();
+}
+
+function drawNews(){
+  let feed=document.getElementById('newsFeed'); if(!feed)return;
+  feed.innerHTML=D.news.map(n=>`<div style="padding:10px;border-radius:6px;background:${n.bg};border:1px solid var(--border);border-left:4px solid #1e88e5;font-size:14px"><b>[Sez ${n.s} • Tjedan ${n.w}]</b> ${n.txt}</div>`).join('') || `<p style="color:var(--muted);margin:0">Još nema vijesti iz kuće.</p>`;
+}
+
+function rst(){
+  if(confirm('Sigurno želiš resetirati cijelu igru i svu povijest?')){
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('bbRealityPro4');
+    location.reload();
+  }
+}
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+sv();
+drawSt();
+drawAllies();
+drawEd();
+</script>
+</body>
+</html>
