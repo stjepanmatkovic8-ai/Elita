@@ -1198,8 +1198,8 @@ function step4_Eviction(){
 
 function runFinale(){
   if(D.sznFinished)return;
-  let finalists=activeHouse().slice(0,3);
-  let raw=finalists.map(c=>{
+ let finalists=activeHouse();
+ let raw=finalists.map(c=>{
     let score=c.pop + effStat(c,'KAR')*0.7 + effStat(c,'STR')*0.4 + effStat(c,'DRM')*0.4 + (Math.random()*28-14);
     if(c.m&&c.prodFav)score+=20;
     return {c,score:Math.pow(Math.max(15,score),2.3)};
@@ -1211,7 +1211,8 @@ function runFinale(){
 
   resFin.forEach((x,idx)=>{
     x.c.sznVotes+=Math.round(x.pct*10); x.c.car.totVotes+=Math.round(x.pct*10);
-    x.c.car.finals++; x.c.car.seasons++;
+  x.c.car.seasons++;
+if(idx<3)x.c.car.finals++;
     if(idx===0){x.c.car.wins++;x.c.car.log.push({s:D.s,rk:1,pct:x.pct});addDiary(x.c,`🏆 POBJEDNIK SEZONE ${D.s} (${x.pct}% glasova u finalu)!`)}
     else{x.c.car.log.push({s:D.s,rk:idx+1,pct:x.pct});addDiary(x.c,`Osvojeno ${idx+1}. mjesto u finalu Sezone ${D.s} (${x.pct}%).`)}
   });
@@ -1238,9 +1239,8 @@ function runFinale(){
     <table>
       <tr><th>Mjesto</th><th>Finalist</th><th>Država</th><th>Zanimanje</th><th>Glasovi publike</th></tr>
       ${resFin.map((x,i)=>`
-        <tr class="${x.c.m?'mine':('p'+(i+1))}">
-          <td><b>${i===0?'🥇 1. POBJEDNIK':(i===1?'🥈 2. mjesto':'🥉 3. mjesto')}</b></td>
-          <td>${cLink(x.c)}</td><td>${fTxt(x.c.c)}</td><td>${x.c.job}</td>
+      <tr class="${x.c.m?'mine':(i<3?'p'+(i+1):'')}">        
+          <td><b>${i===0?'🥇 1. POBJEDNIK':(i===1?'🥈 2. mjesto':(i===2?'🥉 3. mjesto':(i+1)+'. mjesto (Finalist)'))}</b></td>          <td>${cLink(x.c)}</td><td>${fTxt(x.c.c)}</td><td>${x.c.job}</td>
           <td><b style="font-size:16px">${x.pct}%</b></td>
         </tr>
       `).join('')}
