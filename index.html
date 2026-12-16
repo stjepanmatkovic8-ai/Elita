@@ -224,6 +224,10 @@ td .btn{padding:6px 10px;font-size:12.5px}
         <option value="drama">🔥 Drama Queen (DRM 86)</option>
         <option value="comp">💪 Fizička zvijer (ZAD 84)</option>
       </select>
+      <select id="sgender" title="Spol">
+        <option value="M">👨 Muško</option>
+        <option value="F">👩 Žensko</option>
+      </select>
       <input type="number" id="sage" value="25" min="18" max="65" title="Godine">
       <input type="text" id="sjob" placeholder="Zanimanje" value="Fitness trener">
     </div>
@@ -233,6 +237,14 @@ td .btn{padding:6px 10px;font-size:12.5px}
       <div><small>🔥 Drama/Show (1-99)</small><input type="number" id="sdrm" value="68" min="1" max="99"></div>
       <div><small>🤝 Društvenost (1-99)</small><input type="number" id="sdru" value="68" min="1" max="99"></div>
       <div><small>💪 Zadaci (1-99)</small><input type="number" id="szad" value="68" min="1" max="99"></div>
+    </div>
+    <div style="background:var(--box-bg);border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin-bottom:10px;font-size:12.5px;line-height:1.5">
+      <b>ℹ️ Čemu služe atributi u igri:</b><br>
+      • <b>💖 Karizma (KAR):</b> Glavni faktor za glasove publike kod izbacivanja i u Velikom finalu.<br>
+      • <b>🧠 Strategija (STR):</b> Pomaže u osvajanju Zlatnog Veta (PoV) i daje bonus u Velikom finalu.<br>
+      • <b>🔥 Drama / Show (DRM):</b> Izaziva svađe za crnim stolom (diže podršku publike, ali privlači nominacije stanara).<br>
+      • <b>🤝 Društvenost (DRU):</b> Štiti od nominacija ostalih stanara i pomaže u Lancu spasa te na Detektoru laži.<br>
+      • <b>💪 Zadaci (ZAD):</b> Glavni atribut za pobjede u izazovima za Kapetana kuće (HoH) i Zlatni Veto (PoV).
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
       <button class="btn bg" onclick="saveCand()">💾 Spremi glavnog kandidata</button>
@@ -398,8 +410,8 @@ const ELITA_POOL=[
 const FN_M=["Luka","Marko","Ivan","Nikola","Stefan","Filip","Matej","Josip","Petar","Aleksandar","Nemanja","Tarik","Amar","Haris","Jan","Rok","Žiga","Dario","Karlo","Lovro","Vuk","Ognjen","Dino","Anže","Damjan","Bojan","Goran","Dejan","Milan","Zoran"];
 const FN_F=["Ana","Ivana","Mia","Sara","Lucija","Elena","Marija","Katarina","Teodora","Milica","Jovana","Nina","Ema","Maja","Lejla","Amina","Nika","Tia","Petra","Dora","Lana","Sofija","Tamara","Hana","Zala","Monika","Jelena","Dragana","Selma","Urška"];
 const LN_ALL=["Horvat","Kovačić","Jovanović","Petrović","Nikolić","Babić","Marković","Tomić","Novak","Kovačević","Hodžić","Delić","Vuković","Matić","Đorđević","Stojanović","Radić","Šimić","Kralj","Zupan","Vidmar","Savić","Ilić","Pavlović","Božić","Perić","Knez","Begić","Popović","Ristić"];
-const JOBS=["Influencer/ica","Fitness trener","Konobar/ica","Student/ica prava","Model","Frizer/ka","DJ & Glazbenik","Poduzetnik","Kuhar/ica","TikTok zvijezda","Novinar/ka","Kaskader","Make-up artist","Bivši sportaš","Pjevač/ica","Programer","Menadžer kluba","Glumac/ica"];
-const NAT_LIST=["CRO","SRB","BIH","SLO","MNE","MKD"];
+const JOBS_M=["Influencer","Fitness trener","Konobar","Student prava","Model","Frizer","DJ & Glazbenik","Poduzetnik","Kuhar","TikTok kreator","Novinar","Kaskader","Tattoo umjetnik","Bivši nogometaš","Pjevač","Programer","Menadžer kluba","Glumac","MMA borac","Barmen","Automehaničar","Arhitekt","Fotograf","YouTuber","Voditelj","Osobni zaštitar","Ugostitelj","Ekonomist","Košarkaš","Slikač & Umjetnik","Stomatolog","Vlasnik teretane","Reper","Marketing stručnjak","Vozač utrka"];
+const JOBS_F=["Influencerica","Fitness trenerica","Konobarica","Studentica prava","Model","Frizerka","DJ & Glazbenica","Poduzetnica","Kuharica","TikTok kreatorica","Novinarka","Kaskaderka","Make-up artistica","Bivša sportašica","Pjevačica","Programerka","Menadžerica kluba","Glumica","Hostesa","Kozmetičarka","Dizajnerica interijera","Arhitektica","Fotografkinja","YouTuberica","TV Voditeljica","Modna dizajnerica","Ugostiteljica","Ekonomistica","Odbojkašica","Slikarica","Stomatologinja","Plesačica","PR menadžerica","Marketing stručnjakinja","Stjuardesa"];const NAT_LIST=["CRO","SRB","BIH","SLO","MNE","MKD"];
 const NAT_FULL={CRO:"Hrvatska",SRB:"Srbija",BIH:"Bosna i Hercegovina",SLO:"Slovenija",MNE:"Crna Gora",MKD:"Sjeverna Makedonija"};
 
 const SPONSORS={
@@ -519,14 +531,17 @@ function genRandomCand(idx,isMain=0){
   let fn=isF?FN_F[Math.floor(Math.random()*FN_F.length)]:FN_M[Math.floor(Math.random()*FN_M.length)];
   let ln=LN_ALL[Math.floor(Math.random()*LN_ALL.length)];
   let c=NAT_LIST[Math.floor(Math.random()*NAT_LIST.length)];
-  let job=JOBS[Math.floor(Math.random()*JOBS.length)];
+  let jPool=isF?JOBS_F:JOBS_M;
+  let job=jPool[Math.floor(Math.random()*jPool.length)];
   let age=Math.floor(Math.random()*24)+20;
   let r=()=>Math.floor(Math.random()*44)+46;
-  return makeCandFromTemplate({
+  let cand=makeCandFromTemplate({
     eid: Date.now()+idx+Math.random(),
     n: fn+" "+ln, c, a: age, job,
     KAR: r(), STR: r(), DRM: r(), DRU: r(), ZAD: r()
   }, isMain);
+  cand.gender=isF?'F':'M';
+  return cand;
 }
 
 function resetPlayerForSeason(obj,isActiveM){
@@ -1585,19 +1600,22 @@ function setArch(v){
   ['skar','sstr','sdrm','sdru','szad'].forEach((id,i)=>document.getElementById(id).value=a[i]);
 }
 function rndIdentity(){
-  let isF=Math.random()<0.5;
+  let g=document.getElementById('sgender').value||'M';
+  let isF=(g==='F');
   let fn=isF?FN_F[Math.floor(Math.random()*FN_F.length)]:FN_M[Math.floor(Math.random()*FN_M.length)];
   let ln=LN_ALL[Math.floor(Math.random()*LN_ALL.length)];
+  let jPool=isF?JOBS_F:JOBS_M;
   document.getElementById('sn').value=fn+' '+ln;
   document.getElementById('sc').value=NAT_LIST[Math.floor(Math.random()*NAT_LIST.length)];
-  document.getElementById('sjob').value=JOBS[Math.floor(Math.random()*JOBS.length)];
+  document.getElementById('sjob').value=jPool[Math.floor(Math.random()*jPool.length)];
 }
 function saveCand(){
   let id=document.getElementById('eid').value, n=document.getElementById('sn').value.trim();
   if(!n)return;
+  let g=document.getElementById('sgender').value||'M';
   let obj={
-    n, c:document.getElementById('sc').value||'CRO', a:+document.getElementById('sage').value||25,
-    job:document.getElementById('sjob').value.trim()||'Influencer',
+    n, gender:g, c:document.getElementById('sc').value||'CRO', a:+document.getElementById('sage').value||25,
+    job:document.getElementById('sjob').value.trim()||(g==='F'?'Influencerica':'Influencer'),
     KAR:+document.getElementById('skar').value||68, STR:+document.getElementById('sstr').value||68,
     DRM:+document.getElementById('sdrm').value||68, DRU:+document.getElementById('sdru').value||68, ZAD:+document.getElementById('szad').value||68
   };
@@ -1612,6 +1630,7 @@ function edCand(id){
   let c=D.cast.find(x=>x.id==id);if(!c)return;
   document.getElementById('ft').innerText='Uredi kandidata: '+c.n;
   document.getElementById('eid').value=c.id; document.getElementById('sn').value=c.n; document.getElementById('sc').value=c.c;
+  document.getElementById('sgender').value=c.gender||'M';
   document.getElementById('sage').value=c.a; document.getElementById('sjob').value=c.job;
   document.getElementById('skar').value=c.KAR; document.getElementById('sstr').value=c.STR;
   document.getElementById('sdrm').value=c.DRM; document.getElementById('sdru').value=c.DRU; document.getElementById('szad').value=c.ZAD;
