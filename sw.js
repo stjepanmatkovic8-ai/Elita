@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elita-reality-pro-v5';
+const CACHE_NAME = 'elita-reality-pro-v6';
 const ASSETS = [
   'index.html',
   'manifest.json',
